@@ -76,7 +76,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Десять цветовых вариантов. `primary` — для основных загрузок, `muted` или `light` — для фонового контента.',
+        story:
+          'Десять цветовых вариантов. `primary` — для основных загрузок, `muted` или `light` — для фонового контента.',
       },
     },
   },
@@ -110,7 +111,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров от `xs` (h-3/w-3) до `xl` (h-6/w-6). Подбирай под контекст: `xs`/`sm` — внутри кнопки, `lg`/`xl` — для полноэкранных состояний.',
+        story:
+          'Пять размеров от `xs` (h-3/w-3) до `xl` (h-6/w-6). Подбирай под контекст: `xs`/`sm` — внутри кнопки, `lg`/`xl` — для полноэкранных состояний.',
       },
     },
   },
@@ -131,7 +133,8 @@ export const InContext: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Примеры использования Spinner рядом с текстом и в разных контейнерах. Spinner наследует цвет от родителя, если variant не задан.',
+        story:
+          'Примеры использования Spinner рядом с текстом и в разных контейнерах. Spinner наследует цвет от родителя, если variant не задан.',
       },
     },
   },

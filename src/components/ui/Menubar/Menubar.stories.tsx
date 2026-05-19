@@ -67,7 +67,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Стандартная строка меню с пунктами «Файл», «Правка», «Вид». `MenubarShortcut` показывает горячую клавишу справа от пункта.',
+        story:
+          'Стандартная строка меню с пунктами «Файл», «Правка», «Вид». `MenubarShortcut` показывает горячую клавишу справа от пункта.',
       },
     },
   },
@@ -148,7 +149,8 @@ export const WithCheckboxes: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`MenubarCheckboxItem` — пункт с переключаемым состоянием. Индикатор (✓) появляется справа при `checked={true}`.',
+        story:
+          '`MenubarCheckboxItem` — пункт с переключаемым состоянием. Индикатор (✓) появляется справа при `checked={true}`.',
       },
     },
   },
@@ -162,7 +164,8 @@ export const WithSubmenu: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`MenubarSub` + `MenubarSubTrigger` + `MenubarSubContent` создают вложенное подменю. Используй `MenubarRadioGroup` для взаимоисключающих настроек.',
+        story:
+          '`MenubarSub` + `MenubarSubTrigger` + `MenubarSubContent` создают вложенное подменю. Используй `MenubarRadioGroup` для взаимоисключающих настроек.',
       },
     },
   },
@@ -197,7 +200,8 @@ export const WithDestructive: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`variant="destructive"` на `MenubarItem` окрашивает текст в `danger-600` и hover-фон в `danger-50`. Используй для необратимых действий.',
+        story:
+          '`variant="destructive"` на `MenubarItem` окрашивает текст в `danger-600` и hover-фон в `danger-50`. Используй для необратимых действий.',
       },
     },
   },

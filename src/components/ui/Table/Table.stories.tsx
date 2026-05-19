@@ -65,7 +65,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Полная структура: `TableHeader`, `TableBody`, `TableFooter` и `TableCaption`. Итоговая строка в `TableFooter` выделяется фоном.',
+        story:
+          'Полная структура: `TableHeader`, `TableBody`, `TableFooter` и `TableCaption`. Итоговая строка в `TableFooter` выделяется фоном.',
       },
     },
   },
@@ -105,7 +106,8 @@ export const Selectable: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Передай `data-state="selected"` на `TableRow` для визуального выделения строки. Используй в таблицах с выбором строк.',
+        story:
+          'Передай `data-state="selected"` на `TableRow` для визуального выделения строки. Используй в таблицах с выбором строк.',
       },
     },
   },
@@ -144,7 +146,8 @@ export const SimpleTable: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Минимальная таблица без `TableFooter` и `TableCaption` — подходит для компактных списков данных.',
+        story:
+          'Минимальная таблица без `TableFooter` и `TableCaption` — подходит для компактных списков данных.',
       },
     },
   },

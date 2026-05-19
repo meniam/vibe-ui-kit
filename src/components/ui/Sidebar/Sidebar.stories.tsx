@@ -62,7 +62,8 @@ const meta: Meta<typeof Sidebar> = {
   },
   argTypes: {
     variant: {
-      description: 'Тема сайдбара: светлая или тёмная. Передаётся через Context всем дочерним частям.',
+      description:
+        'Тема сайдбара: светлая или тёмная. Передаётся через Context всем дочерним частям.',
       control: 'select',
       options: ['default', 'dark'],
       table: {
@@ -104,7 +105,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Интерактивный пример. Используй Controls для переключения \`variant\` и \`width\`. Активный пункт подсвечивается через \`isActive\`.',
+        story:
+          'Интерактивный пример. Используй Controls для переключения \`variant\` и \`width\`. Активный пункт подсвечивается через \`isActive\`.',
       },
     },
   },
@@ -147,7 +149,8 @@ export const WithGroups: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пункты меню разбитые на именованные группы — стандартный паттерн для dashboard-навигации. Группы разделяются \`SidebarGroupLabel\` с текстом в uppercase.',
+        story:
+          'Пункты меню разбитые на именованные группы — стандартный паттерн для dashboard-навигации. Группы разделяются \`SidebarGroupLabel\` с текстом в uppercase.',
       },
     },
   },
@@ -194,7 +197,8 @@ export const Dark: Story = {
   parameters: {
     docs: {
       description: {
-        story: '\`variant="dark"\` переключает сайдбар на тёмный фон (\`bg-default-900\`). Все дочерние части автоматически адаптируют цвета через Context — нет нужды переопределять каждый компонент.',
+        story:
+          '\`variant="dark"\` переключает сайдбар на тёмный фон (\`bg-default-900\`). Все дочерние части автоматически адаптируют цвета через Context — нет нужды переопределять каждый компонент.',
       },
     },
   },

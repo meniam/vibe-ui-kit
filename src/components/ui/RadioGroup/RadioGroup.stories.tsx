@@ -91,7 +91,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Интерактивный пример RadioGroup. Используй Controls для изменения variant, size и orientation.',
+        story:
+          'Интерактивный пример RadioGroup. Используй Controls для изменения variant, size и orientation.',
       },
     },
   },
@@ -112,7 +113,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять цветовых палитр radio-кнопок. \`primary\` — для стандартных форм, \`danger\` — для критических выборов, \`success\` — для подтверждений.',
+        story:
+          'Пять цветовых палитр radio-кнопок. \`primary\` — для стандартных форм, \`danger\` — для критических выборов, \`success\` — для подтверждений.',
       },
     },
   },
@@ -138,7 +140,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров radio-кнопок: от \`xs\` до \`xl\`. Выбирай в зависимости от плотности интерфейса — \`xs\`/\`sm\` для компактных форм, \`lg\`/\`xl\` для мобильных.',
+        story:
+          'Пять размеров radio-кнопок: от \`xs\` до \`xl\`. Выбирай в зависимости от плотности интерфейса — \`xs\`/\`sm\` для компактных форм, \`lg\`/\`xl\` для мобильных.',
       },
     },
   },
@@ -164,7 +167,8 @@ export const Horizontal: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Горизонтальная ориентация — удобна для небольшого количества вариантов (2-4 пункта) в строчных формах и фильтрах.',
+        story:
+          'Горизонтальная ориентация — удобна для небольшого количества вариантов (2-4 пункта) в строчных формах и фильтрах.',
       },
     },
   },
@@ -184,7 +188,8 @@ export const WithLabels: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Стандартный паттерн формы: RadioGroupItem с \`id\` связывается с Label через \`htmlFor\`. Клик по тексту также выбирает radio-кнопку.',
+        story:
+          'Стандартный паттерн формы: RadioGroupItem с \`id\` связывается с Label через \`htmlFor\`. Клик по тексту также выбирает radio-кнопку.',
       },
     },
   },

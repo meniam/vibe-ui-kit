@@ -1,94 +1,67 @@
 # Alert
 
-Блок уведомления с заголовком и описанием. Поддерживает пять вариантов семантической окраски и опциональную SVG-иконку.
+Блок уведомления с заголовком, описанием и опциональной иконкой. Поддерживает 5 семантических вариантов окраски.
 
----
-
-## Использование
+## Import
 
 ```tsx
 import { AlertRoot, AlertTitle, AlertDescription } from 'vibe-ui-kit'
+import type { AlertVariant, AlertRootProps } from 'vibe-ui-kit'
+```
 
-// Базовое
+## Usage
+
+```tsx
+// Базовое использование
 <AlertRoot>
   <AlertTitle>Заголовок</AlertTitle>
-  <AlertDescription>Текст уведомления.</AlertDescription>
+  <AlertDescription>Текст уведомления</AlertDescription>
 </AlertRoot>
 
-// С вариантом
+// С семантическим вариантом
 <AlertRoot variant="success">
   <AlertTitle>Готово</AlertTitle>
-  <AlertDescription>Данные успешно сохранены.</AlertDescription>
+  <AlertDescription>Данные сохранены</AlertDescription>
 </AlertRoot>
 
-<AlertRoot variant="danger">
-  <AlertTitle>Ошибка</AlertTitle>
-  <AlertDescription>Не удалось выполнить операцию.</AlertDescription>
-</AlertRoot>
-
-// С иконкой (SVG располагается абсолютно left-4 top-4, контент сдвигается pl-7)
+// С иконкой — SVG автоматически позиционируется слева
 <AlertRoot variant="warning">
   <TriangleAlertIcon />
   <AlertTitle>Внимание</AlertTitle>
-  <AlertDescription>Проверьте введённые данные.</AlertDescription>
+  <AlertDescription>Проверьте данные</AlertDescription>
 </AlertRoot>
 ```
 
----
+## Props
 
-## Пропсы
+| Компонент | Проп | Тип | По умолчанию | Описание |
+|-----------|------|-----|--------------|----------|
+| AlertRoot | `variant` | `AlertVariant` | `'default'` | Цвет уведомления |
+| AlertRoot | `className` | `string` | — | Дополнительные классы |
+| AlertRoot | `children` | `ReactNode` | — | Содержимое |
+| AlertTitle | — | `HTMLHeadingElement` | — | Рендерится как `<h5>` |
+| AlertDescription | — | `HTMLDivElement` | — | Рендерится как `<div>` |
 
-### AlertRoot
+**Варианты `variant`:** `default` | `info` | `success` | `warning` | `danger`
 
-| Проп        | Тип            | По умолчанию | Описание                    |
-| ----------- | -------------- | ------------ | --------------------------- |
-| `variant`   | `AlertVariant` | `'default'`  | Цвет и семантика уведомления|
-| `className` | `string`       | —            | Дополнительные CSS-классы   |
-| `children`  | `ReactNode`    | —            | Содержимое                  |
+## Examples
 
-### AlertTitle
+```tsx
+// Уведомление об ошибке с кнопкой действия
+<AlertRoot variant="danger">
+  <XCircleIcon />
+  <AlertTitle>Ошибка соединения</AlertTitle>
+  <AlertDescription>
+    Не удалось подключиться к серверу.
+    <button onClick={retry} className="ml-2 underline">Повторить</button>
+  </AlertDescription>
+</AlertRoot>
 
-Рендерится как `<h5>`. Принимает все пропсы `HTMLHeadingElement`.
-
-### AlertDescription
-
-Рендерится как `<div>`. Принимает все пропсы `HTMLDivElement`.
-
----
-
-## variant — цвет
-
-| variant   | Использование                        |
-| --------- | ------------------------------------ |
-| `default` | Нейтральное информационное сообщение |
-| `info`    | Подсказка, справочная информация     |
-| `success` | Успешное завершение операции         |
-| `warning` | Предупреждение, требует внимания     |
-| `danger`  | Ошибка, критическое состояние        |
-
----
-
-## Иконки
-
-SVG, помещённый напрямую в `AlertRoot`, автоматически позиционируется (`absolute left-4 top-4`, `h-4 w-4`). Цвет иконки задаётся через compound variant текущего `variant`. Контент (`AlertTitle`, `AlertDescription`) получает `pl-7` для отступа от иконки.
-
----
-
-## Экспорты
-
-```ts
-import { AlertRoot, AlertTitle, AlertDescription } from 'vibe-ui-kit'
-import type { AlertRootProps, AlertTitleProps, AlertDescriptionProps } from 'vibe-ui-kit'
-import type { AlertVariant } from 'vibe-ui-kit'
-
-// tv()-конфиги для расширения
-import { alertRoot, alertTitle, alertDescription } from 'vibe-ui-kit'
+// Информационное уведомление без заголовка
+<AlertRoot variant="info">
+  <InfoIcon />
+  <AlertDescription>
+    Новая версия доступна. <a href="/changelog">Что нового?</a>
+  </AlertDescription>
+</AlertRoot>
 ```
-
----
-
-## Смотрите также
-
-- [../props.md](../props.md) — variant, mode, size, disabled, icons
-- [../colors.md](../colors.md) — цветовая палитра
-- `src/components/ui/Alert/Alert.tsx` — реализация

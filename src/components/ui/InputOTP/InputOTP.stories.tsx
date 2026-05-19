@@ -68,7 +68,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Стандартный 6-значный OTP-код в одной группе. Используется для верификации email или SMS.',
+        story:
+          'Стандартный 6-значный OTP-код в одной группе. Используется для верификации email или SMS.',
       },
     },
   },
@@ -93,7 +94,8 @@ export const PIN4: Story = {
   parameters: {
     docs: {
       description: {
-        story: '4-значный PIN-код с увеличенными слотами (`size="lg"`). Подходит для ввода на мобильных устройствах.',
+        story:
+          '4-значный PIN-код с увеличенными слотами (`size="lg"`). Подходит для ввода на мобильных устройствах.',
       },
     },
   },
@@ -116,7 +118,8 @@ export const WithSeparator: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`InputOTPSeparator` визуально делит код на группы (например, 3+3). Улучшает читаемость длинных кодов.',
+        story:
+          '`InputOTPSeparator` визуально делит код на группы (например, 3+3). Улучшает читаемость длинных кодов.',
       },
     },
   },
@@ -144,7 +147,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров слота: от `xs` (h-6, w-6) до `xl` (h-14, w-14). Размер задаётся на каждом `InputOTPSlot`.',
+        story:
+          'Пять размеров слота: от `xs` (h-6, w-6) до `xl` (h-14, w-14). Размер задаётся на каждом `InputOTPSlot`.',
       },
     },
   },
@@ -174,7 +178,8 @@ export const Danger: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`variant="danger"` окрашивает рамку и кольцо фокуса в красный. Используй при неверно введённом коде вместе с сообщением об ошибке.',
+        story:
+          '`variant="danger"` окрашивает рамку и кольцо фокуса в красный. Используй при неверно введённом коде вместе с сообщением об ошибке.',
       },
     },
   },

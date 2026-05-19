@@ -1,95 +1,147 @@
 # Card
 
-Контейнер с закруглёнными углами, тенью и опциональными подкомпонентами для шапки, заголовка, описания, контента и футера.
+Контейнер для группировки связанного контента с заголовком, описанием и действиями.
 
----
-
-## Использование
+## Импорт
 
 ```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from 'vibe-ui-kit'
+import {
+  Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter
+} from 'vibe-ui-kit'
+```
 
-// Базовое
+## Базовое использование
+
+```tsx
 <Card>
-  <CardContent>Содержимое</CardContent>
-</Card>
-
-// Полная структура
-<Card variant="raised">
   <CardHeader>
-    <CardTitle>Заголовок</CardTitle>
-    <CardDescription>Вспомогательный текст</CardDescription>
+    <CardTitle>Заголовок карточки</CardTitle>
+    <CardDescription>Краткое описание содержимого</CardDescription>
   </CardHeader>
   <CardContent>
-    <p>Основное содержимое карточки.</p>
+    <p>Основное содержимое карточки</p>
   </CardContent>
-  <CardFooter>
-    <Button>Действие</Button>
+  <CardFooter className="flex justify-between">
+    <Button mode="outline">Отмена</Button>
+    <Button>Сохранить</Button>
   </CardFooter>
 </Card>
+```
 
-// Без рамки и тени
+## Пропсы Card
+
+| Prop | Тип | Default | Описание |
+|------|-----|---------|----------|
+| variant | `default` \| `ghost` \| `raised` | `default` | Визуальный стиль |
+
+## Варианты (variant)
+
+| Variant | Описание | Применение |
+|---------|----------|------------|
+| `default` | Рамка + лёгкая тень | Стандартная карточка |
+| `ghost` | Без рамки и тени | На фоне с границами |
+| `raised` | Рамка + усиленная тень | Выделенный контент |
+
+```tsx
+<Card variant="default">
+  <CardContent>Стандартная карточка</CardContent>
+</Card>
+
 <Card variant="ghost">
-  <CardContent>Плоский вариант</CardContent>
+  <CardContent>Без обводки — для вложенности</CardContent>
+</Card>
+
+<Card variant="raised">
+  <CardContent>Выделенная тень — важный блок</CardContent>
 </Card>
 ```
 
----
+## Составные части
 
-## Пропсы
+| Компонент | Описание | Структура |
+|-----------|----------|-----------|
+| `Card` | Корневой контейнер | `div` с рамкой/тенью |
+| `CardHeader` | Верхняя секция | padding 24px, gap между title/desc |
+| `CardTitle` | Заголовок | `h3`, font-semibold |
+| `CardDescription` | Подзаголовок | text-sm, text-default-500 |
+| `CardContent` | Основное тело | padding 24px, без верхнего если есть Header |
+| `CardFooter` | Нижняя секция | padding 24px, flex-контейнер |
 
-### Card
+## Комбинации
 
-| Проп        | Тип           | По умолчанию | Описание                    |
-| ----------- | ------------- | ------------ | --------------------------- |
-| `variant`   | `CardVariant` | `'default'`  | Стиль карточки              |
-| `className` | `string`      | —            | Дополнительные CSS-классы   |
-| `children`  | `ReactNode`   | —            | Содержимое                  |
+### Только с контентом
 
-Принимает все стандартные `HTMLDivElement` атрибуты.
-
-### CardHeader, CardContent, CardFooter, CardTitle, CardDescription
-
-Все подкомпоненты принимают `className` и стандартные атрибуты соответствующего HTML-элемента (`div` или `h3`/`p`).
-
----
-
-## variant
-
-| variant   | Описание                                      |
-| --------- | --------------------------------------------- |
-| `default` | Рамка `border-default-200`, лёгкая тень `sm`  |
-| `ghost`   | Без рамки и тени                              |
-| `raised`  | Рамка `border-default-200`, тень `md`         |
-
----
-
-## Подкомпоненты
-
-| Компонент          | HTML-элемент | Стили                                         |
-| ------------------ | ------------ | --------------------------------------------- |
-| `CardHeader`       | `div`        | `flex flex-col gap-1.5 p-6`                   |
-| `CardTitle`        | `h3`         | `text-base font-semibold leading-none`        |
-| `CardDescription`  | `p`          | `text-sm text-default-500`                    |
-| `CardContent`      | `div`        | `p-6 pt-0`                                    |
-| `CardFooter`       | `div`        | `flex items-center p-6 pt-0`                  |
-
----
-
-## Экспорты
-
-```ts
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from 'vibe-ui-kit'
-import type { CardProps, CardVariant } from 'vibe-ui-kit'
-
-// tv()-конфиги для расширения
-import { card, cardHeader, cardTitle, cardDescription, cardContent, cardFooter } from 'vibe-ui-kit'
+```tsx
+<Card>
+  <CardContent>
+    <p>Карточка без заголовка</p>
+  </CardContent>
+</Card>
 ```
 
----
+### С действиями
 
-## Смотрите также
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Удалить проект?</CardTitle>
+    <CardDescription>Это действие нельзя отменить</CardDescription>
+  </CardHeader>
+  <CardFooter className="gap-2">
+    <Button mode="outline" className="flex-1">Отмена</Button>
+    <Button variant="danger" className="flex-1">Удалить</Button>
+  </CardFooter>
+</Card>
+```
 
-- [../props.md](../props.md) — variant, mode, size, disabled, icons
-- [../colors.md](../colors.md) — цветовая палитра
-- `src/components/ui/Card/Card.tsx` — реализация
+### С формой
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Настройки профиля</CardTitle>
+  </CardHeader>
+  <CardContent className="space-y-4">
+    <Field label="Имя">
+      <Input placeholder="Ваше имя" />
+    </Field>
+    <Field label="Email">
+      <Input type="email" />
+    </Field>
+  </CardContent>
+  <CardFooter>
+    <Button>Сохранить изменения</Button>
+  </CardFooter>
+</Card>
+```
+
+### С Alert
+
+```tsx
+<Card variant="raised">
+  <CardHeader>
+    <CardTitle>Важная информация</CardTitle>
+  </CardHeader>
+  <CardContent>
+    <AlertRoot variant="warning">
+      <AlertTitle>Внимание</AlertTitle>
+      <AlertDescription>Проверьте данные перед сохранением</AlertDescription>
+    </AlertRoot>
+  </CardContent>
+</Card>
+```
+
+## Сетка карточек
+
+```tsx
+<div className="grid grid-cols-3 gap-4">
+  {items.map(item => (
+    <Card key={item.id}>
+      <CardHeader>
+        <CardTitle>{item.name}</CardTitle>
+      </CardHeader>
+      <CardContent>{item.description}</CardContent>
+    </Card>
+  ))}
+</div>
+```

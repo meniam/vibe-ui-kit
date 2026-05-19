@@ -46,7 +46,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Стандартное соотношение для видео и превью страниц. Ширина 320px, высота вычисляется автоматически.',
+        story:
+          'Стандартное соотношение для видео и превью страниц. Ширина 320px, высота вычисляется автоматически.',
       },
     },
   },
@@ -68,7 +69,8 @@ export const Square: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Квадратное соотношение для аватаров, карточек товаров и иконок. `ratio={1}` — значение по умолчанию.',
+        story:
+          'Квадратное соотношение для аватаров, карточек товаров и иконок. `ratio={1}` — значение по умолчанию.',
       },
     },
   },
@@ -91,18 +93,21 @@ export const CommonRatios: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Популярные соотношения сторон: 16:9 (видео), 4:3 (фото), 3:2 (обложки), 1:1 (квадрат), 9:16 (вертикальное видео).',
+        story:
+          'Популярные соотношения сторон: 16:9 (видео), 4:3 (фото), 3:2 (обложки), 1:1 (квадрат), 9:16 (вертикальное видео).',
       },
     },
   },
   render: () => (
     <div className="flex flex-wrap items-end gap-4">
-      {([
-        { ratio: 16 / 9, label: '16:9' },
-        { ratio: 4 / 3, label: '4:3' },
-        { ratio: 3 / 2, label: '3:2' },
-        { ratio: 1, label: '1:1' },
-      ] as const).map(({ ratio, label }) => (
+      {(
+        [
+          { ratio: 16 / 9, label: '16:9' },
+          { ratio: 4 / 3, label: '4:3' },
+          { ratio: 3 / 2, label: '3:2' },
+          { ratio: 1, label: '1:1' },
+        ] as const
+      ).map(({ ratio, label }) => (
         <div key={label} className="w-32">
           <AspectRatio ratio={ratio} className="overflow-hidden rounded-md bg-default-100">
             <div className="flex h-full items-center justify-center text-default-500 text-xs font-medium">

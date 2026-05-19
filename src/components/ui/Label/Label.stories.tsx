@@ -28,14 +28,16 @@ const meta: Meta<typeof Label> = {
       },
     },
     required: {
-      description: 'Добавляет суффикс «*» в `text-danger-500` после текста. При `disabled` суффикс тоже затухает.',
+      description:
+        'Добавляет суффикс «*» в `text-danger-500` после текста. При `disabled` суффикс тоже затухает.',
       control: 'boolean',
       table: {
         defaultValue: { summary: 'false' },
       },
     },
     disabled: {
-      description: 'Переводит текст в приглушённый цвет `text-default-400` и устанавливает `cursor-not-allowed`.',
+      description:
+        'Переводит текст в приглушённый цвет `text-default-400` и устанавливает `cursor-not-allowed`.',
       control: 'boolean',
       table: {
         defaultValue: { summary: 'false' },
@@ -83,7 +85,8 @@ export const Required: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`required={true}` добавляет красную звёздочку «*» через CSS `after:content`. Семантически поле по-прежнему валидируется через нативный `required` атрибут на `<input>`.',
+        story:
+          '`required={true}` добавляет красную звёздочку «*» через CSS `after:content`. Семантически поле по-прежнему валидируется через нативный `required` атрибут на `<input>`.',
       },
     },
   },
@@ -97,7 +100,8 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`disabled` снижает контрастность метки — визуально показывает, что связанное поле недоступно.',
+        story:
+          '`disabled` снижает контрастность метки — визуально показывает, что связанное поле недоступно.',
       },
     },
   },
@@ -111,7 +115,8 @@ export const RequiredAndDisabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Compound variant: при `required + disabled` звёздочка принимает тот же приглушённый цвет, что и текст.',
+        story:
+          'Compound variant: при `required + disabled` звёздочка принимает тот же приглушённый цвет, что и текст.',
       },
     },
   },
@@ -125,7 +130,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров от `xs` до `xl`. Выбирай размер под size поля ввода для визуального баланса.',
+        story:
+          'Пять размеров от `xs` до `xl`. Выбирай размер под size поля ввода для визуального баланса.',
       },
     },
   },
@@ -147,7 +153,8 @@ export const WithInput: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Привязывай Label к полю через `htmlFor` / `id`. Клик по Label автоматически фокусирует поле ввода.',
+        story:
+          'Привязывай Label к полю через `htmlFor` / `id`. Клик по Label автоматически фокусирует поле ввода.',
       },
     },
   },

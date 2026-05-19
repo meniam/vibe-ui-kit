@@ -104,7 +104,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Минимальный вариант: лейбл + Input без дополнительного текста. Используй как основу для полей формы.',
+        story:
+          'Минимальный вариант: лейбл + Input без дополнительного текста. Используй как основу для полей формы.',
       },
     },
   },
@@ -122,7 +123,8 @@ export const WithError: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Поле с ошибкой: `error` выводит красный текст внизу, `required` помечает лейбл звёздочкой, `variant="danger"` на Input окрашивает рамку красным.',
+        story:
+          'Поле с ошибкой: `error` выводит красный текст внизу, `required` помечает лейбл звёздочкой, `variant="danger"` на Input окрашивает рамку красным.',
       },
     },
   },
@@ -146,7 +148,8 @@ export const WithHelper: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`helperText` показывает серую подсказку под полем. Используй для требований к формату, ограничений длины или другой полезной информации.',
+        story:
+          '`helperText` показывает серую подсказку под полем. Используй для требований к формату, ограничений длины или другой полезной информации.',
       },
     },
   },
@@ -169,7 +172,8 @@ export const WithSelect: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Field работает с любым контролом формы: NativeSelect, Textarea, Checkbox и т.д. Передавай контрол как `children`.',
+        story:
+          'Field работает с любым контролом формы: NativeSelect, Textarea, Checkbox и т.д. Передавай контрол как `children`.',
       },
     },
   },
@@ -210,7 +214,8 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`disabled` на Field снижает opacity лейбла. Не забудь также передать `disabled` на сам контрол — Field не прокидывает этот проп автоматически.',
+        story:
+          '`disabled` на Field снижает opacity лейбла. Не забудь также передать `disabled` на сам контрол — Field не прокидывает этот проп автоматически.',
       },
     },
   },
@@ -228,7 +233,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров лейбла через `size`. Input масштабируется отдельно через собственный проп `size` — их нужно синхронизировать вручную.',
+        story:
+          'Пять размеров лейбла через `size`. Input масштабируется отдельно через собственный проп `size` — их нужно синхронизировать вручную.',
       },
     },
   },

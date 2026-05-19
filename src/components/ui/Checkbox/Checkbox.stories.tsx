@@ -43,7 +43,8 @@ const meta: Meta<typeof Checkbox> = {
       },
     },
     checked: {
-      description: 'Состояние флажка. `true` — отмечен, `false` — не отмечен, `"indeterminate"` — частично отмечен (иконка минуса).',
+      description:
+        'Состояние флажка. `true` — отмечен, `false` — не отмечен, `"indeterminate"` — частично отмечен (иконка минуса).',
       control: 'select',
       options: [true, false, 'indeterminate'],
       table: {
@@ -62,7 +63,8 @@ const meta: Meta<typeof Checkbox> = {
       control: 'boolean',
     },
     onCheckedChange: {
-      description: 'Колбэк при изменении состояния. Получает `true`, `false` или `"indeterminate"`.',
+      description:
+        'Колбэк при изменении состояния. Получает `true`, `false` или `"indeterminate"`.',
       control: false,
     },
   },
@@ -92,7 +94,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять цветовых палитр в отмеченном состоянии. `primary` — стандартный выбор, `danger` — для деструктивных подтверждений, `success` — для обозначения выполненных пунктов.',
+        story:
+          'Пять цветовых палитр в отмеченном состоянии. `primary` — стандартный выбор, `danger` — для деструктивных подтверждений, `success` — для обозначения выполненных пунктов.',
       },
     },
   },
@@ -115,7 +118,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров от `xs` (12px) до `xl` (28px). Иконка галочки масштабируется пропорционально.',
+        story:
+          'Пять размеров от `xs` (12px) до `xl` (28px). Иконка галочки масштабируется пропорционально.',
       },
     },
   },
@@ -138,7 +142,8 @@ export const Indeterminate: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`checked="indeterminate"` показывает иконку минуса. Используй для «выбрать всё» при частичном выборе в таблицах.',
+        story:
+          '`checked="indeterminate"` показывает иконку минуса. Используй для «выбрать всё» при частичном выборе в таблицах.',
       },
     },
   },
@@ -158,7 +163,8 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Три состояния при `disabled`: не отмечен, отмечен, indeterminate. Opacity снижается до 50%, взаимодействие заблокировано.',
+        story:
+          'Три состояния при `disabled`: не отмечен, отмечен, indeterminate. Opacity снижается до 50%, взаимодействие заблокировано.',
       },
     },
   },
@@ -178,7 +184,8 @@ export const WithLabel: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Флажок с текстовой подписью через компонент `Label`. Связь через `id`/`htmlFor` обеспечивает корректную доступность.',
+        story:
+          'Флажок с текстовой подписью через компонент `Label`. Связь через `id`/`htmlFor` обеспечивает корректную доступность.',
       },
     },
   },

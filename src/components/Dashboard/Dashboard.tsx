@@ -97,24 +97,78 @@ const CHART_DATA = Array.from({ length: 30 }, (_, i) => {
 })
 
 const TRANSACTIONS: Transaction[] = [
-  { date: '18 May 2026', user: 'Alice Johnson',  action: 'Purchase',   amount: '$249.00',   status: 'Completed' },
-  { date: '18 May 2026', user: 'Bob Smith',      action: 'Refund',     amount: '$79.00',    status: 'Pending'   },
-  { date: '17 May 2026', user: 'Carol White',    action: 'Purchase',   amount: '$499.00',   status: 'Completed' },
-  { date: '17 May 2026', user: 'David Brown',    action: 'Withdrawal', amount: '$150.00',   status: 'Failed'    },
-  { date: '16 May 2026', user: 'Eva Martinez',   action: 'Purchase',   amount: '$89.00',    status: 'Completed' },
-  { date: '16 May 2026', user: 'Frank Lee',      action: 'Deposit',    amount: '$1,200.00', status: 'Completed' },
-  { date: '15 May 2026', user: 'Grace Kim',      action: 'Purchase',   amount: '$329.00',   status: 'Pending'   },
-  { date: '15 May 2026', user: 'Henry Wang',     action: 'Refund',     amount: '$49.00',    status: 'Completed' },
-  { date: '14 May 2026', user: 'Iris Chen',      action: 'Purchase',   amount: '$179.00',   status: 'Completed' },
-  { date: '14 May 2026', user: 'Jack Taylor',    action: 'Withdrawal', amount: '$500.00',   status: 'Failed'    },
+  {
+    date: '18 May 2026',
+    user: 'Alice Johnson',
+    action: 'Purchase',
+    amount: '$249.00',
+    status: 'Completed',
+  },
+  { date: '18 May 2026', user: 'Bob Smith', action: 'Refund', amount: '$79.00', status: 'Pending' },
+  {
+    date: '17 May 2026',
+    user: 'Carol White',
+    action: 'Purchase',
+    amount: '$499.00',
+    status: 'Completed',
+  },
+  {
+    date: '17 May 2026',
+    user: 'David Brown',
+    action: 'Withdrawal',
+    amount: '$150.00',
+    status: 'Failed',
+  },
+  {
+    date: '16 May 2026',
+    user: 'Eva Martinez',
+    action: 'Purchase',
+    amount: '$89.00',
+    status: 'Completed',
+  },
+  {
+    date: '16 May 2026',
+    user: 'Frank Lee',
+    action: 'Deposit',
+    amount: '$1,200.00',
+    status: 'Completed',
+  },
+  {
+    date: '15 May 2026',
+    user: 'Grace Kim',
+    action: 'Purchase',
+    amount: '$329.00',
+    status: 'Pending',
+  },
+  {
+    date: '15 May 2026',
+    user: 'Henry Wang',
+    action: 'Refund',
+    amount: '$49.00',
+    status: 'Completed',
+  },
+  {
+    date: '14 May 2026',
+    user: 'Iris Chen',
+    action: 'Purchase',
+    amount: '$179.00',
+    status: 'Completed',
+  },
+  {
+    date: '14 May 2026',
+    user: 'Jack Taylor',
+    action: 'Withdrawal',
+    amount: '$500.00',
+    status: 'Failed',
+  },
 ]
 
 const TOP_USERS: TopUser[] = [
   { name: 'Alice Johnson', amount: '$12,450', color: '#7c5cfc' },
-  { name: 'Frank Lee',     amount: '$9,830',  color: '#06b6d4' },
-  { name: 'Carol White',   amount: '$7,290',  color: '#22c55e' },
-  { name: 'Eva Martinez',  amount: '$5,640',  color: '#f59e0b' },
-  { name: 'Grace Kim',     amount: '$4,120',  color: '#ef4444' },
+  { name: 'Frank Lee', amount: '$9,830', color: '#06b6d4' },
+  { name: 'Carol White', amount: '$7,290', color: '#22c55e' },
+  { name: 'Eva Martinez', amount: '$5,640', color: '#f59e0b' },
+  { name: 'Grace Kim', amount: '$4,120', color: '#ef4444' },
 ]
 
 // ── Nav items ──────────────────────────────────────────────────────────────
@@ -123,7 +177,16 @@ const NAV_ITEMS = [
     label: 'Dashboard',
     active: true,
     icon: (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <rect x="3" y="3" width="7" height="7" rx="1" />
         <rect x="14" y="3" width="7" height="7" rx="1" />
         <rect x="14" y="14" width="7" height="7" rx="1" />
@@ -135,7 +198,16 @@ const NAV_ITEMS = [
     label: 'Analytics',
     active: false,
     icon: (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
       </svg>
     ),
@@ -144,7 +216,16 @@ const NAV_ITEMS = [
     label: 'Orders',
     active: false,
     icon: (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
         <line x1="3" y1="6" x2="21" y2="6" />
         <path d="M16 10a4 4 0 0 1-8 0" />
@@ -155,7 +236,16 @@ const NAV_ITEMS = [
     label: 'Users',
     active: false,
     icon: (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
         <circle cx="9" cy="7" r="4" />
         <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -167,7 +257,16 @@ const NAV_ITEMS = [
     label: 'Products',
     active: false,
     icon: (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
         <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
         <line x1="12" y1="22.08" x2="12" y2="12" />
@@ -178,7 +277,16 @@ const NAV_ITEMS = [
     label: 'Settings',
     active: false,
     icon: (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <circle cx="12" cy="12" r="3" />
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
@@ -188,25 +296,25 @@ const NAV_ITEMS = [
 
 // ── Status colours ─────────────────────────────────────────────────────────
 const STATUS_STYLE: Record<TxStatus, { bg: string; color: string }> = {
-  Completed: { bg: 'rgba(34,197,94,0.12)',  color: '#22c55e' },
-  Pending:   { bg: 'rgba(251,191,36,0.12)', color: '#fbbf24' },
-  Failed:    { bg: 'rgba(239,68,68,0.12)',  color: '#ef4444' },
+  Completed: { bg: 'rgba(34,197,94,0.12)', color: '#22c55e' },
+  Pending: { bg: 'rgba(251,191,36,0.12)', color: '#fbbf24' },
+  Failed: { bg: 'rgba(239,68,68,0.12)', color: '#ef4444' },
 }
 
 // ── Design tokens ──────────────────────────────────────────────────────────
 const C = {
-  bg:       '#0b0c13',
-  surface:  '#12131d',
-  card:     '#181926',
-  border:   'rgba(255,255,255,0.07)',
-  accent:   '#7c5cfc',
-  text:     '#e4e4f0',
-  muted:    '#6b6b80',
-  success:  '#22c55e',
-  danger:   '#ef4444',
-  cyan:     '#06b6d4',
-  mono:     "'JetBrains Mono', 'Fira Code', monospace",
-  sans:     "'Sora', system-ui, sans-serif",
+  bg: '#0b0c13',
+  surface: '#12131d',
+  card: '#181926',
+  border: 'rgba(255,255,255,0.07)',
+  accent: '#7c5cfc',
+  text: '#e4e4f0',
+  muted: '#6b6b80',
+  success: '#22c55e',
+  danger: '#ef4444',
+  cyan: '#06b6d4',
+  mono: "'JetBrains Mono', 'Fira Code', monospace",
+  sans: "'Sora', system-ui, sans-serif",
 }
 
 // ── Sub-components ─────────────────────────────────────────────────────────
@@ -246,13 +354,7 @@ function Avatar({
   )
 }
 
-function IconBtn({
-  children,
-  badge = false,
-}: {
-  children: React.ReactNode
-  badge?: boolean
-}) {
+function IconBtn({ children, badge = false }: { children: React.ReactNode; badge?: boolean }) {
   return (
     <button
       style={{
@@ -350,7 +452,12 @@ function KpiCard({ value, label, delta, positive, spark }: KpiItem) {
             <span style={{ fontSize: 11, color: C.muted }}>vs last mo.</span>
           </div>
         </div>
-        <svg width="72" height="28" viewBox="0 0 72 28" style={{ overflow: 'visible', flexShrink: 0 }}>
+        <svg
+          width="72"
+          height="28"
+          viewBox="0 0 72 28"
+          style={{ overflow: 'visible', flexShrink: 0 }}
+        >
           <polyline
             points={sparkPoints(spark)}
             fill="none"
@@ -426,7 +533,9 @@ export function Dashboard() {
         </div>
 
         {/* Nav */}
-        <nav style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <nav
+          style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: 2 }}
+        >
           {NAV_ITEMS.map((item) => (
             <div
               key={item.label}
@@ -640,9 +749,7 @@ export function Dashboard() {
                   { label: 'Orders', color: C.cyan },
                 ].map((s) => (
                   <div key={s.label} style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <div
-                      style={{ width: 22, height: 2.5, background: s.color, borderRadius: 2 }}
-                    />
+                    <div style={{ width: 22, height: 2.5, background: s.color, borderRadius: 2 }} />
                     <span style={{ fontSize: 12, color: C.muted }}>{s.label}</span>
                   </div>
                 ))}
@@ -830,8 +937,7 @@ export function Dashboard() {
                       alignItems: 'center',
                       gap: 12,
                       padding: '13px 20px',
-                      borderBottom:
-                        i < TOP_USERS.length - 1 ? `1px solid ${C.border}` : 'none',
+                      borderBottom: i < TOP_USERS.length - 1 ? `1px solid ${C.border}` : 'none',
                     }}
                   >
                     <Avatar name={user.name} color={user.color} size={36} />

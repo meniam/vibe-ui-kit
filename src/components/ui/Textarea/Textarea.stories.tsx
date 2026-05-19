@@ -23,7 +23,8 @@ const meta: Meta<typeof Textarea> = {
   },
   argTypes: {
     variant: {
-      description: 'Цветовое оформление поля (рамка и фон). Используй для индикации состояния валидации.',
+      description:
+        'Цветовое оформление поля (рамка и фон). Используй для индикации состояния валидации.',
       control: 'select',
       options: ['default', 'muted', 'info', 'success', 'warning', 'danger'],
       table: {
@@ -88,7 +89,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Интерактивный пример. Используй Controls внизу для изменения variant, size, resize и других пропсов.',
+        story:
+          'Интерактивный пример. Используй Controls внизу для изменения variant, size, resize и других пропсов.',
       },
     },
   },
@@ -100,7 +102,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Шесть вариантов для разных состояний: `default` — стандартное, `muted` — вторичное, `info` — информационное, `success`/`warning`/`danger` — результаты валидации.',
+        story:
+          'Шесть вариантов для разных состояний: `default` — стандартное, `muted` — вторичное, `info` — информационное, `success`/`warning`/`danger` — результаты валидации.',
       },
     },
   },
@@ -118,7 +121,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров шрифта и отступов. `xs`/`sm` — для компактных форм, `lg`/`xl` — для акцентированных полей ввода.',
+        story:
+          'Пять размеров шрифта и отступов. `xs`/`sm` — для компактных форм, `lg`/`xl` — для акцентированных полей ввода.',
       },
     },
   },
@@ -136,7 +140,8 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Недоступное поле: opacity 50%, cursor-not-allowed. Данные видны, но не редактируются.',
+        story:
+          'Недоступное поле: opacity 50%, cursor-not-allowed. Данные видны, но не редактируются.',
       },
     },
   },
@@ -148,7 +153,8 @@ export const ReadOnly: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Поле только для чтения с более светлым фоном (`bg-default-50`). Пользователь видит текст и может его копировать, но не редактировать.',
+        story:
+          'Поле только для чтения с более светлым фоном (`bg-default-50`). Пользователь видит текст и может его копировать, но не редактировать.',
       },
     },
   },
@@ -160,7 +166,8 @@ export const Resize: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Четыре режима изменения размера: `none` — фиксированный, `vertical` — только высота (по умолчанию), `horizontal` — только ширина, `both` — оба направления.',
+        story:
+          'Четыре режима изменения размера: `none` — фиксированный, `vertical` — только высота (по умолчанию), `horizontal` — только ширина, `both` — оба направления.',
       },
     },
   },

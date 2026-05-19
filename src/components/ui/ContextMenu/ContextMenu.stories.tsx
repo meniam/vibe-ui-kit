@@ -60,7 +60,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Нажми правой кнопкой мыши на пунктирную область. Меню содержит обычные пункты, подменю и деструктивный пункт `variant="destructive"`.',
+        story:
+          'Нажми правой кнопкой мыши на пунктирную область. Меню содержит обычные пункты, подменю и деструктивный пункт `variant="destructive"`.',
       },
     },
   },
@@ -123,7 +124,8 @@ export const WithCheckboxItems: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`ContextMenuCheckboxItem` отображает флажок-индикатор. Удобно для переключения настроек отображения.',
+        story:
+          '`ContextMenuCheckboxItem` отображает флажок-индикатор. Удобно для переключения настроек отображения.',
       },
     },
   },
@@ -158,7 +160,8 @@ export const WithRadioItems: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`ContextMenuRadioGroup` + `ContextMenuRadioItem` для взаимоисключающего выбора. Используй для переключения тем, режимов и других одиночных опций.',
+        story:
+          '`ContextMenuRadioGroup` + `ContextMenuRadioItem` для взаимоисключающего выбора. Используй для переключения тем, режимов и других одиночных опций.',
       },
     },
   },

@@ -1,10 +1,8 @@
 # Popover
 
-Всплывающая панель, открывающаяся по клику на триггер. Основана на [@radix-ui/react-popover](https://www.radix-ui.com/docs/primitives/components/popover).
+Всплывающая панель по клику. Обертка над [@radix-ui/react-popover](https://www.radix-ui.com/docs/primitives/components/popover).
 
----
-
-## Использование
+## Import
 
 ```tsx
 import {
@@ -12,10 +10,13 @@ import {
   PopoverTrigger,
   PopoverContent,
   PopoverClose,
+  PopoverAnchor,
 } from 'vibe-ui-kit'
-import { Button } from 'vibe-ui-kit'
+```
 
-// Базовое
+## Usage
+
+```tsx
 <PopoverRoot>
   <PopoverTrigger asChild>
     <Button mode="outline">Настройки</Button>
@@ -27,81 +28,43 @@ import { Button } from 'vibe-ui-kit'
     </PopoverClose>
   </PopoverContent>
 </PopoverRoot>
+```
 
-// Позиционирование
+## Props
+
+**PopoverContent:**
+
+| Проп | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Сторона появления |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | Выравнивание относительно триггера |
+| `sideOffset` | `number` | `4` | Отступ от триггера (px) |
+| `className` | `string` | — | Дополнительные CSS-классы |
+
+Остальные пропсы — из Radix: `onOpenAutoFocus`, `onCloseAutoFocus`, `onInteractOutside` и др.
+
+## Examples
+
+**Позиционирование слева:**
+
+```tsx
 <PopoverContent side="left" align="start" sideOffset={8}>
-  ...
+  <p>Контент слева</p>
 </PopoverContent>
+```
 
-// С якорем (anchor)
+**С якорем (открытие относительно другого элемента):**
+
+```tsx
 <PopoverRoot>
   <PopoverAnchor asChild>
-    <div>Якорь</div>
+    <div className="p-4 bg-gray-100">Якорь</div>
   </PopoverAnchor>
   <PopoverTrigger asChild>
     <Button>Открыть</Button>
   </PopoverTrigger>
-  <PopoverContent>...</PopoverContent>
+  <PopoverContent>Панель привязана к якорю</PopoverContent>
 </PopoverRoot>
 ```
 
----
-
-## Компоненты
-
-| Компонент        | Описание                                                   |
-| ---------------- | ---------------------------------------------------------- |
-| `PopoverRoot`    | Корневой контейнер (Radix `Popover.Root`)                  |
-| `PopoverTrigger` | Триггер открытия (Radix `Popover.Trigger`)                 |
-| `PopoverClose`   | Кнопка закрытия (Radix `Popover.Close`)                    |
-| `PopoverAnchor`  | Якорь позиционирования (Radix `Popover.Anchor`)            |
-| `PopoverContent` | Содержимое панели — рендерится через портал с анимацией    |
-
----
-
-## Пропсы PopoverContent
-
-| Проп         | Тип                                       | По умолчанию | Описание                             |
-| ------------ | ----------------------------------------- | ------------ | ------------------------------------ |
-| `align`      | `'start' \| 'center' \| 'end'`           | `'center'`   | Выравнивание относительно триггера   |
-| `sideOffset` | `number`                                  | `4`          | Отступ от триггера в пикселях        |
-| `side`       | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`   | Сторона появления                    |
-| `className`  | `string`                                  | —            | Дополнительные CSS-классы            |
-| `children`   | `ReactNode`                               | —            | Содержимое панели                    |
-
-Полный список пропсов — Radix `Popover.Content` (`onOpenAutoFocus`, `onCloseAutoFocus`, `onInteractOutside` и др.).
-
----
-
-## Анимация
-
-Панель анимируется через data-атрибуты Radix: `fade-in/out`, `zoom-in/out-95`, `slide-in-from-*` в зависимости от стороны появления.
-
----
-
-## Экспорты
-
-```ts
-import {
-  PopoverRoot,
-  PopoverTrigger,
-  PopoverClose,
-  PopoverAnchor,
-  PopoverContent,
-} from 'vibe-ui-kit'
-import type { PopoverContentProps } from 'vibe-ui-kit'
-```
-
-`popoverContent` — экспортированный `tv()`-конфиг:
-
-```ts
-import { popoverContent } from 'vibe-ui-kit'
-```
-
----
-
-## Смотрите также
-
-- [hover-card.md](hover-card.md) — карточка при наведении (без клика)
-- [../props.md](../props.md) — общие соглашения пропсов
-- `src/components/ui/Popover/Popover.tsx` — реализация
+Анимация: `fade-in/out`, `zoom-in/out-95`, `slide-in-from-*` — через data-атрибуты Radix.

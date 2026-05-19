@@ -52,7 +52,8 @@ const meta: Meta<typeof Input> = {
       },
     },
     mode: {
-      description: '`default` — 100% ширины, `inline` — авто-ширина с минимальным значением по `size`.',
+      description:
+        '`default` — 100% ширины, `inline` — авто-ширина с минимальным значением по `size`.',
       control: 'select',
       options: ['default', 'inline'],
       table: {
@@ -77,7 +78,8 @@ const meta: Meta<typeof Input> = {
       },
     },
     material: {
-      description: 'Режим floating label: placeholder всплывает при фокусе. Требует `placeholder` и `name`/`id`.',
+      description:
+        'Режим floating label: placeholder всплывает при фокусе. Требует `placeholder` и `name`/`id`.',
       control: 'boolean',
       table: {
         defaultValue: { summary: 'false' },
@@ -113,7 +115,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Интерактивный пример. Используй Controls внизу для изменения variant, size, mode и других пропсов.',
+        story:
+          'Интерактивный пример. Используй Controls внизу для изменения variant, size, mode и других пропсов.',
       },
     },
   },
@@ -127,7 +130,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Шесть семантических вариантов. `danger` — для ошибок валидации, `success` — для подтверждённых полей, `warning` — для предупреждений, `muted` — для неактивных полей только для чтения.',
+        story:
+          'Шесть семантических вариантов. `danger` — для ошибок валидации, `success` — для подтверждённых полей, `warning` — для предупреждений, `muted` — для неактивных полей только для чтения.',
       },
     },
   },
@@ -150,7 +154,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров: высота от `h-8` (xs) до `h-12` (xl). Синхронизируй с размером соседних кнопок и лейблов.',
+        story:
+          'Пять размеров: высота от `h-8` (xs) до `h-12` (xl). Синхронизируй с размером соседних кнопок и лейблов.',
       },
     },
   },
@@ -172,7 +177,8 @@ export const WithIcons: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'При наличии иконок автоматически добавляется wrapper-div и паддинги. Иконки масштабируются до 16×16px. Комбинируй `startIcon` + `endIcon` для полей поиска с кнопкой очистки.',
+        story:
+          'При наличии иконок автоматически добавляется wrapper-div и паддинги. Иконки масштабируются до 16×16px. Комбинируй `startIcon` + `endIcon` для полей поиска с кнопкой очистки.',
       },
     },
   },
@@ -197,7 +203,8 @@ export const States: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`disabled` — серый фон, cursor-not-allowed, opacity 60%. `readOnly` — светло-серый фон, cursor-default. Оба убирают focus-ring.',
+        story:
+          '`disabled` — серый фон, cursor-not-allowed, opacity 60%. `readOnly` — светло-серый фон, cursor-default. Оба убирают focus-ring.',
       },
     },
   },
@@ -217,7 +224,8 @@ export const InlineMode: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`mode="inline"` делает поле авто-шириной с минимальным значением по `size`. Используй для встроенных полей в предложениях или таблицах.',
+        story:
+          '`mode="inline"` делает поле авто-шириной с минимальным значением по `size`. Используй для встроенных полей в предложениях или таблицах.',
       },
     },
   },
@@ -237,7 +245,8 @@ export const MaterialLabel: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`material` активирует floating label: placeholder располагается внутри поля как лейбл и всплывает при фокусе или вводе. Требует `placeholder` и `name` (или `id`).',
+        story:
+          '`material` активирует floating label: placeholder располагается внутри поля как лейбл и всплывает при фокусе или вводе. Требует `placeholder` и `name` (или `id`).',
       },
     },
   },
@@ -258,7 +267,8 @@ export const AllSizesWithMaterial: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Floating label корректно позиционируется для всех пяти размеров. Начальное положение лейбла рассчитывается через compound variants в `materialLabel`.',
+        story:
+          'Floating label корректно позиционируется для всех пяти размеров. Начальное положение лейбла рассчитывается через compound variants в `materialLabel`.',
       },
     },
   },

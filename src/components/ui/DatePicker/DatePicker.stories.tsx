@@ -33,7 +33,8 @@ const meta: Meta<typeof DatePicker> = {
   },
   argTypes: {
     variant: {
-      description: 'Цветовая рамка поля. Используй `danger` для ошибок, `success` — для успешной валидации.',
+      description:
+        'Цветовая рамка поля. Используй `danger` для ошибок, `success` — для успешной валидации.',
       control: 'select',
       options: ['default', 'danger', 'success'],
       table: {
@@ -99,7 +100,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Базовый пример с управляемым состоянием. Нажми на поле — откроется календарь, выбери дату — она отобразится в русской локали.',
+        story:
+          'Базовый пример с управляемым состоянием. Нажми на поле — откроется календарь, выбери дату — она отобразится в русской локали.',
       },
     },
   },
@@ -113,7 +115,8 @@ export const WithValue: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Поле с предустановленным значением. Дата форматируется через `toLocaleDateString("ru-RU")` — например, «18 мая 2026 г.».',
+        story:
+          'Поле с предустановленным значением. Дата форматируется через `toLocaleDateString("ru-RU")` — например, «18 мая 2026 г.».',
       },
     },
   },
@@ -127,7 +130,8 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`disabled` блокирует открытие календаря, устанавливает `cursor-not-allowed` и снижает opacity до 50%.',
+        story:
+          '`disabled` блокирует открытие календаря, устанавливает `cursor-not-allowed` и снижает opacity до 50%.',
       },
     },
   },
@@ -141,7 +145,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Три варианта окраски рамки: `default` — нейтральный, `danger` — ошибка валидации, `success` — успешная валидация.',
+        story:
+          'Три варианта окраски рамки: `default` — нейтральный, `danger` — ошибка валидации, `success` — успешная валидация.',
       },
     },
   },

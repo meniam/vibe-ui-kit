@@ -72,7 +72,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Минимальная конфигурация: `InputGroup` + `InputGroupInput`. Рамка появляется из variant `default`.',
+        story:
+          'Минимальная конфигурация: `InputGroup` + `InputGroupInput`. Рамка появляется из variant `default`.',
       },
     },
   },
@@ -92,7 +93,8 @@ export const WithStartIcon: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`InputGroupAddon` по умолчанию размещается слева (`align="inline-start"`). Клик на аддон фокусирует input.',
+        story:
+          '`InputGroupAddon` по умолчанию размещается слева (`align="inline-start"`). Клик на аддон фокусирует input.',
       },
     },
   },
@@ -113,7 +115,8 @@ export const WithEndIcon: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`align="inline-end"` помещает аддон в конец строки. Используй для визуальных подсказок формата ввода.',
+        story:
+          '`align="inline-end"` помещает аддон в конец строки. Используй для визуальных подсказок формата ввода.',
       },
     },
   },
@@ -134,7 +137,8 @@ export const WithBothIcons: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Комбинация `inline-start` и `inline-end` аддонов. Подходит для полей с типом и форматом.',
+        story:
+          'Комбинация `inline-start` и `inline-end` аддонов. Подходит для полей с типом и форматом.',
       },
     },
   },
@@ -160,7 +164,8 @@ export const WithTextAddon: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`InputGroupText` внутри аддона показывает статичный текст — протокол, домен или другой контекст ввода.',
+        story:
+          '`InputGroupText` внутри аддона показывает статичный текст — протокол, домен или другой контекст ввода.',
       },
     },
   },
@@ -192,7 +197,8 @@ export const WithButton: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`InputGroupButton` — это `Button` с `mode="ghost"`, `size="xs"` и скруглёнными углами. Используй для действий «Найти», «Очистить», переключения видимости пароля.',
+        story:
+          '`InputGroupButton` — это `Button` с `mode="ghost"`, `size="xs"` и скруглёнными углами. Используй для действий «Найти», «Очистить», переключения видимости пароля.',
       },
     },
   },
@@ -246,7 +252,8 @@ export const PasswordToggle: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Интерактивный пример: кнопка внутри аддона переключает тип поля между `password` и `text`.',
+        story:
+          'Интерактивный пример: кнопка внутри аддона переключает тип поля между `password` и `text`.',
       },
     },
   },
@@ -264,7 +271,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Шесть variant: `default` — нейтральный, `muted` — приглушённый фон, `info/success/warning/danger` — семантические состояния валидации.',
+        story:
+          'Шесть variant: `default` — нейтральный, `muted` — приглушённый фон, `info/success/warning/danger` — семантические состояния валидации.',
       },
     },
   },
@@ -289,7 +297,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Размер задаётся на `InputGroupInput`, а не на контейнере. Высота от `h-8` (xs) до `h-12` (xl).',
+        story:
+          'Размер задаётся на `InputGroupInput`, а не на контейнере. Высота от `h-8` (xs) до `h-12` (xl).',
       },
     },
   },
@@ -314,7 +323,8 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Атрибут `disabled` на `InputGroupInput` автоматически затемняет весь контейнер через `has-[:disabled]`.',
+        story:
+          'Атрибут `disabled` на `InputGroupInput` автоматически затемняет весь контейнер через `has-[:disabled]`.',
       },
     },
   },
@@ -337,7 +347,8 @@ export const BlockAddons: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`align="block-start"` / `"block-end"` размещает аддон на всю ширину над или под полем. Идеально для textarea с тулбаром или счётчиком символов.',
+        story:
+          '`align="block-start"` / `"block-end"` размещает аддон на всю ширину над или под полем. Идеально для textarea с тулбаром или счётчиком символов.',
       },
     },
   },

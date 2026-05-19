@@ -34,32 +34,14 @@ export {
 } from '@radix-ui/react-select'
 
 // Export styled components
-export {
-  SelectTrigger,
-  type SelectTriggerProps,
-} from './SelectTrigger'
+export { SelectTrigger, type SelectTriggerProps } from './SelectTrigger'
 
-export {
-  SelectContent,
-  type SelectContentProps,
-} from './SelectContent'
+export { SelectContent, type SelectContentProps } from './SelectContent'
 
-export {
-  SelectItem,
-  type SelectItemProps,
-} from './SelectItem'
+export { SelectItem, type SelectItemProps } from './SelectItem'
 
-export {
-  SelectLabel,
-  type SelectLabelProps,
-} from './SelectLabel'
+export { SelectLabel, type SelectLabelProps } from './SelectLabel'
 
-export {
-  SelectSeparator,
-  type SelectSeparatorProps,
-} from './SelectSeparator'
+export { SelectSeparator, type SelectSeparatorProps } from './SelectSeparator'
 
-export {
-  SelectScrollUpButton,
-  SelectScrollDownButton,
-} from './SelectScrollButtons'
+export { SelectScrollUpButton, SelectScrollDownButton } from './SelectScrollButtons'

@@ -77,7 +77,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Интерактивный пример. Используй Controls внизу для изменения variant, size и состояния.',
+        story:
+          'Интерактивный пример. Используй Controls внизу для изменения variant, size и состояния.',
       },
     },
   },
@@ -89,7 +90,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять цветовых вариантов в активном состоянии. `primary` — для общих настроек, `danger` — для критических опций, `success` — для подтверждения.',
+        story:
+          'Пять цветовых вариантов в активном состоянии. `primary` — для общих настроек, `danger` — для критических опций, `success` — для подтверждения.',
       },
     },
   },
@@ -110,7 +112,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров переключателя. `xs`/`sm` — для компактных форм и таблиц, `lg`/`xl` — для touch-интерфейсов.',
+        story:
+          'Пять размеров переключателя. `xs`/`sm` — для компактных форм и таблиц, `lg`/`xl` — для touch-интерфейсов.',
       },
     },
   },
@@ -131,7 +134,8 @@ export const WithLabel: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Всегда связывай Switch с Label через `id`/`htmlFor` — это обеспечивает доступность и расширяет зону клика.',
+        story:
+          'Всегда связывай Switch с Label через `id`/`htmlFor` — это обеспечивает доступность и расширяет зону клика.',
       },
     },
   },

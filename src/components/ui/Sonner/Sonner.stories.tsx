@@ -36,7 +36,14 @@ toast.info('Информация')
     position: {
       description: 'Позиция контейнера уведомлений на экране.',
       control: 'select',
-      options: ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'],
+      options: [
+        'top-left',
+        'top-center',
+        'top-right',
+        'bottom-left',
+        'bottom-center',
+        'bottom-right',
+      ],
       table: {
         defaultValue: { summary: 'bottom-right' },
         type: { summary: 'string' },
@@ -82,7 +89,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Нажми кнопки для показа уведомлений разных типов. `<Toaster />` должен быть подключён один раз в корне приложения.',
+        story:
+          'Нажми кнопки для показа уведомлений разных типов. `<Toaster />` должен быть подключён один раз в корне приложения.',
       },
     },
   },
@@ -128,7 +136,8 @@ export const WithAction: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Уведомление с кнопкой действия — полезно для операций типа "Отменить" или "Перейти".',
+        story:
+          'Уведомление с кнопкой действия — полезно для операций типа "Отменить" или "Перейти".',
       },
     },
   },

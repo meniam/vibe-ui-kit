@@ -70,7 +70,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Классический пример: выбор выравнивания текста в режиме `single`. Одновременно активна только одна кнопка.',
+        story:
+          'Классический пример: выбор выравнивания текста в режиме `single`. Одновременно активна только одна кнопка.',
       },
     },
   },
@@ -88,7 +89,8 @@ export const SingleType: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`type="single"` — поведение как у radio group: нажатие на активную кнопку снимает выбор.',
+        story:
+          '`type="single"` — поведение как у radio group: нажатие на активную кнопку снимает выбор.',
       },
     },
   },
@@ -106,7 +108,8 @@ export const MultipleType: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`type="multiple"` — поведение как у checkbox group: можно активировать несколько кнопок одновременно. Используй для форматирования текста (жирный + курсив).',
+        story:
+          '`type="multiple"` — поведение как у checkbox group: можно активировать несколько кнопок одновременно. Используй для форматирования текста (жирный + курсив).',
       },
     },
   },
@@ -124,7 +127,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров группы. Size задаётся на `ToggleGroupRoot` и автоматически распространяется на все Item через Context.',
+        story:
+          'Пять размеров группы. Size задаётся на `ToggleGroupRoot` и автоматически распространяется на все Item через Context.',
       },
     },
   },
@@ -146,7 +150,8 @@ export const Vertical: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`orientation="vertical"` выстраивает кнопки в столбец. Используй для боковых панелей и вертикальных навигационных меню.',
+        story:
+          '`orientation="vertical"` выстраивает кнопки в столбец. Используй для боковых панелей и вертикальных навигационных меню.',
       },
     },
   },

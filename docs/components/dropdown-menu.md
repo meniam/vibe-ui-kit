@@ -1,10 +1,8 @@
 # DropdownMenu
 
-Выпадающее меню на базе Radix UI Dropdown Menu с поддержкой пунктов, чекбоксов, радио-групп, подменю, разделителей и горячих клавиш.
+Выпадающее меню на базе Radix UI. Поддерживает пункты, чекбоксы, радио-группы, подменю, разделители и горячие клавиши.
 
----
-
-## Использование
+## Import
 
 ```tsx
 import {
@@ -12,15 +10,24 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
-  DropdownMenuLabel,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
 } from 'vibe-ui-kit'
+```
 
-// Базовое
+## Usage
+
+```tsx
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
-    <Button mode="outline">Действия</Button>
+    <Button mode="outline">Меню</Button>
   </DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuLabel>Файл</DropdownMenuLabel>
@@ -33,8 +40,58 @@ import {
     <DropdownMenuItem>Настройки</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>
+```
 
-// С чекбоксами
+## Props
+
+### DropdownMenuContent
+
+| Проп | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Выравнивание панели |
+| `sideOffset` | `number` | `4` | Отступ от триггера (px) |
+| `className` | `string` | — | Дополнительные CSS-классы |
+
+### DropdownMenuItem
+
+| Проп | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `variant` | `'default' \| 'destructive'` | `'default'` | `destructive` — красный цвет |
+| `inset` | `boolean` | — | Отступ слева как у пункта с иконкой |
+| `disabled` | `boolean` | `false` | Отключает пункт |
+
+### DropdownMenuCheckboxItem
+
+| Проп | Тип | Описание |
+|------|-----|----------|
+| `checked` | `boolean \| 'indeterminate'` | Состояние чекбокса |
+| `onCheckedChange` | `(checked: boolean) => void` | Обработчик изменения |
+| `inset` | `boolean` | Отступ слева |
+
+### DropdownMenuRadioItem
+
+| Проп | Тип | Описание |
+|------|-----|----------|
+| `value` | `string` | Значение пункта |
+| `inset` | `boolean` | Отступ слева |
+
+### Реэкспорты Radix
+
+| Компонент | Описание |
+|-----------|----------|
+| `DropdownMenu` | Корневой компонент |
+| `DropdownMenuTrigger` | Триггер, поддерживает `asChild` |
+| `DropdownMenuGroup` | Группировка пунктов |
+| `DropdownMenuRadioGroup` | Группа радио-пунктов |
+| `DropdownMenuSub` / `SubTrigger` / `SubContent` | Подменю |
+| `DropdownMenuSeparator` | Разделитель |
+| `DropdownMenuShortcut` | Горячая клавиша (выравнивается вправо) |
+
+## Examples
+
+### Чекбоксы
+
+```tsx
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
     <Button>Вид</Button>
@@ -48,26 +105,22 @@ import {
     </DropdownMenuCheckboxItem>
   </DropdownMenuContent>
 </DropdownMenu>
+```
 
-// С радио-группой
+### Радио-группа + подменю
+
+```tsx
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
-    <Button>Сортировка</Button>
+    <Button>Настройки</Button>
   </DropdownMenuTrigger>
   <DropdownMenuContent>
+    <DropdownMenuLabel>Сортировка</DropdownMenuLabel>
     <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
       <DropdownMenuRadioItem value="name">По имени</DropdownMenuRadioItem>
       <DropdownMenuRadioItem value="date">По дате</DropdownMenuRadioItem>
     </DropdownMenuRadioGroup>
-  </DropdownMenuContent>
-</DropdownMenu>
-
-// Подменю
-<DropdownMenu>
-  <DropdownMenuTrigger asChild>
-    <Button>Меню</Button>
-  </DropdownMenuTrigger>
-  <DropdownMenuContent>
+    <DropdownMenuSeparator />
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>Экспорт</DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
@@ -78,104 +131,3 @@ import {
   </DropdownMenuContent>
 </DropdownMenu>
 ```
-
----
-
-## Компоненты и пропсы
-
-### DropdownMenuContent
-
-| Проп         | Тип                                     | По умолчанию | Описание                          |
-| ------------ | --------------------------------------- | ------------ | --------------------------------- |
-| `align`      | `'start' \| 'center' \| 'end'`          | `'start'`    | Выравнивание панели               |
-| `sideOffset` | `number`                                | `4`          | Отступ от триггера (px)           |
-| `className`  | `string`                                | —            | Дополнительные CSS-классы         |
-
-Автоматически оборачивается в `Portal`.
-
-### DropdownMenuItem
-
-| Проп       | Тип                            | По умолчанию  | Описание                            |
-| ---------- | ------------------------------ | ------------- | ----------------------------------- |
-| `variant`  | `'default' \| 'destructive'`   | `'default'`   | `destructive` — красный цвет текста |
-| `inset`    | `boolean`                      | —             | Отступ слева как у пункта с иконкой |
-| `disabled` | `boolean`                      | `false`       | Отключает пункт меню                |
-
-### DropdownMenuCheckboxItem
-
-| Проп              | Тип                                        | По умолчанию | Описание                    |
-| ----------------- | ------------------------------------------ | ------------ | --------------------------- |
-| `checked`         | `boolean \| 'indeterminate'`               | —            | Состояние чекбокса          |
-| `onCheckedChange` | `(checked: boolean) => void`               | —            | Обработчик смены состояния  |
-| `inset`           | `boolean`                                  | —            | Отступ слева                |
-
-### DropdownMenuRadioItem
-
-| Проп    | Тип      | По умолчанию | Описание           |
-| ------- | -------- | ------------ | ------------------ |
-| `value` | `string` | —            | Значение пункта    |
-| `inset` | `boolean`| —            | Отступ слева       |
-
-### DropdownMenuLabel
-
-| Проп    | Тип      | По умолчанию | Описание    |
-| ------- | -------- | ------------ | ----------- |
-| `inset` | `boolean`| —            | Отступ слева|
-
-### Реэкспорты Radix (без кастомных пропсов)
-
-| Компонент               | Описание                                        |
-| ----------------------- | ----------------------------------------------- |
-| `DropdownMenu`          | Корневой компонент, управляет состоянием        |
-| `DropdownMenuTrigger`   | Элемент-триггер, поддерживает `asChild`         |
-| `DropdownMenuPortal`    | Портал для рендера вне DOM-дерева               |
-| `DropdownMenuGroup`     | Группировка пунктов                             |
-| `DropdownMenuRadioGroup`| Группа радио-пунктов, принимает `value`/`onValueChange` |
-| `DropdownMenuSub`       | Корень подменю                                  |
-| `DropdownMenuSubTrigger`| Триггер подменю, автоматически добавляет шеврон |
-| `DropdownMenuSubContent`| Панель подменю                                  |
-| `DropdownMenuSeparator` | Горизонтальный разделитель                      |
-| `DropdownMenuShortcut`  | Текст горячей клавиши, выравнивается вправо     |
-
----
-
-## Экспорты
-
-```ts
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuCheckboxItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
-  DropdownMenuGroup,
-  DropdownMenuPortal,
-} from 'vibe-ui-kit'
-
-import type {
-  DropdownMenuContentProps,
-  DropdownMenuItemProps,
-  DropdownMenuCheckboxItemProps,
-  DropdownMenuRadioItemProps,
-  DropdownMenuLabelProps,
-  DropdownMenuSeparatorProps,
-  DropdownMenuShortcutProps,
-  DropdownMenuSubTriggerProps,
-  DropdownMenuSubContentProps,
-} from 'vibe-ui-kit'
-```
-
----
-
-## Смотрите также
-
-- [../props.md](../props.md) — variant, mode, size, disabled, icons
-- `src/components/ui/DropdownMenu/DropdownMenu.tsx` — реализация

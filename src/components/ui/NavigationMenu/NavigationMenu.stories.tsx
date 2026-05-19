@@ -62,7 +62,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Базовая навигация без выпадающих панелей. `NavigationMenuLink` рендерит стилизованную ссылку с hover-эффектом.',
+        story:
+          'Базовая навигация без выпадающих панелей. `NavigationMenuLink` рендерит стилизованную ссылку с hover-эффектом.',
       },
     },
   },
@@ -90,7 +91,8 @@ export const Simple: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Минималистичная горизонтальная навигация. Подходит для шапки сайта с небольшим числом разделов.',
+        story:
+          'Минималистичная горизонтальная навигация. Подходит для шапки сайта с небольшим числом разделов.',
       },
     },
   },
@@ -118,7 +120,8 @@ export const WithDropdown: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`NavigationMenuTrigger` + `NavigationMenuContent` создают мегаменю с произвольным контентом. Панель анимируется через Viewport и появляется под строкой меню.',
+        story:
+          '`NavigationMenuTrigger` + `NavigationMenuContent` создают мегаменю с произвольным контентом. Панель анимируется через Viewport и появляется под строкой меню.',
       },
     },
   },

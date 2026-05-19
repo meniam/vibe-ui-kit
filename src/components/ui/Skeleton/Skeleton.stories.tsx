@@ -21,7 +21,8 @@ const meta: Meta<typeof Skeleton> = {
   },
   argTypes: {
     className: {
-      description: 'CSS-классы для управления размером и формой skeleton. Используй `h-*`, `w-*`, `rounded-*`.',
+      description:
+        'CSS-классы для управления размером и формой skeleton. Используй `h-*`, `w-*`, `rounded-*`.',
       control: 'text',
       table: {
         type: { summary: 'string' },
@@ -38,7 +39,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Минимальный пример: одиночный skeleton с заданными шириной и высотой через className.',
+        story:
+          'Минимальный пример: одиночный skeleton с заданными шириной и высотой через className.',
       },
     },
   },
@@ -50,7 +52,8 @@ export const TextLines: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Имитация нескольких строк текста убывающей ширины — классический паттерн загрузки абзаца.',
+        story:
+          'Имитация нескольких строк текста убывающей ширины — классический паттерн загрузки абзаца.',
       },
     },
   },
@@ -68,7 +71,8 @@ export const CardSkeleton: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Полная структура скелетона для карточки: заголовок, тело из трёх строк и кнопка действия внизу.',
+        story:
+          'Полная структура скелетона для карточки: заголовок, тело из трёх строк и кнопка действия внизу.',
       },
     },
   },
@@ -90,7 +94,8 @@ export const AvatarSkeleton: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Паттерн «аватар + имя + подпись» — часто используется в списках пользователей и комментариях.',
+        story:
+          'Паттерн «аватар + имя + подпись» — часто используется в списках пользователей и комментариях.',
       },
     },
   },

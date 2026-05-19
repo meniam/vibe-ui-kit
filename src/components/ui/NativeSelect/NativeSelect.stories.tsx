@@ -97,7 +97,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Шесть вариантов: `default` — нейтральный, `muted` — приглушённый с серым фоном, `info/success/warning/danger` — семантические состояния валидации.',
+        story:
+          'Шесть вариантов: `default` — нейтральный, `muted` — приглушённый с серым фоном, `info/success/warning/danger` — семантические состояния валидации.',
       },
     },
   },
@@ -120,7 +121,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров: высота от `h-8` (xs) до `h-12` (xl). Иконка-стрелка масштабируется вместе с размером.',
+        story:
+          'Пять размеров: высота от `h-8` (xs) до `h-12` (xl). Иконка-стрелка масштабируется вместе с размером.',
       },
     },
   },

@@ -1,112 +1,93 @@
 # Accordion
 
-Раскрывающиеся секции на базе Radix UI Accordion. Поддерживает режимы `single` и `multiple`, управляемое и неуправляемое состояние.
+Раскрывающиеся секции на базе Radix UI. Режимы `single` и `multiple`, управляемое/неуправляемое состояние, встроенная анимация.
 
----
-
-## Использование
+## Import
 
 ```tsx
-import { AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'vibe-ui-kit'
-
-// Одна открытая секция за раз
-<AccordionRoot type="single" collapsible>
-  <AccordionItem value="item-1">
-    <AccordionTrigger>Что такое vibe-ui-kit?</AccordionTrigger>
-    <AccordionContent>React UI-кит на базе tailwind-variants.</AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="item-2">
-    <AccordionTrigger>Как установить?</AccordionTrigger>
-    <AccordionContent>npm install vibe-ui-kit</AccordionContent>
-  </AccordionItem>
-</AccordionRoot>
-
-// Несколько открытых одновременно
-<AccordionRoot type="multiple">
-  <AccordionItem value="a">
-    <AccordionTrigger>Раздел A</AccordionTrigger>
-    <AccordionContent>Содержимое A</AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="b">
-    <AccordionTrigger>Раздел B</AccordionTrigger>
-    <AccordionContent>Содержимое B</AccordionContent>
-  </AccordionItem>
-</AccordionRoot>
-
-// Управляемое состояние
-<AccordionRoot type="single" value={open} onValueChange={setOpen}>
-  <AccordionItem value="faq">
-    <AccordionTrigger>FAQ</AccordionTrigger>
-    <AccordionContent>Ответ на вопрос.</AccordionContent>
-  </AccordionItem>
-</AccordionRoot>
-```
-
----
-
-## Пропсы
-
-### AccordionRoot
-
-Принимает все пропсы `@radix-ui/react-accordion` Root. Ключевые:
-
-| Проп            | Тип                        | По умолчанию | Описание                                    |
-| --------------- | -------------------------- | ------------ | ------------------------------------------- |
-| `type`          | `'single' \| 'multiple'`   | —            | Режим: одна или несколько открытых секций   |
-| `collapsible`   | `boolean`                  | `false`      | Разрешить закрыть все секции (только single)|
-| `value`         | `string \| string[]`       | —            | Управляемое состояние                        |
-| `defaultValue`  | `string \| string[]`       | —            | Начальное значение (неуправляемый режим)    |
-| `onValueChange` | `(value) => void`          | —            | Колбэк изменения                            |
-| `className`     | `string`                   | —            | Дополнительные CSS-классы                   |
-
-### AccordionItem
-
-| Проп        | Тип      | Описание                          |
-| ----------- | -------- | --------------------------------- |
-| `value`     | `string` | Уникальный идентификатор секции   |
-| `disabled`  | `boolean`| Отключить секцию                  |
-| `className` | `string` | Дополнительные CSS-классы         |
-
-### AccordionTrigger
-
-Принимает все пропсы `<button>`. Чевронная иконка добавляется автоматически и поворачивается при открытии.
-
-### AccordionContent
-
-Принимает все пропсы `<div>`. Анимация открытия/закрытия встроена (`animate-accordion-down` / `animate-accordion-up`).
-
----
-
-## Экспорты
-
-```ts
 import {
   AccordionRoot,
   AccordionItem,
   AccordionTrigger,
-  AccordionContent,
-} from 'vibe-ui-kit'
-
-import type {
-  AccordionRootProps,
-  AccordionItemProps,
-  AccordionTriggerProps,
-  AccordionContentProps,
-} from 'vibe-ui-kit'
-
-// tv()-конфиги для расширения
-import {
-  accordionRoot,
-  accordionItem,
-  accordionTrigger,
-  accordionContent,
-  accordionContentInner,
+  AccordionContent
 } from 'vibe-ui-kit'
 ```
 
----
+## Usage
 
-## Смотрите также
+```tsx
+// Одна секция за раз
+<AccordionRoot type="single" collapsible>
+  <AccordionItem value="item-1">
+    <AccordionTrigger>Заголовок</AccordionTrigger>
+    <AccordionContent>Содержимое секции</AccordionContent>
+  </AccordionItem>
+</AccordionRoot>
 
-- [../props.md](../props.md) — variant, mode, size, disabled, icons
-- `src/components/ui/Accordion/Accordion.tsx` — реализация
+// Несколько секций одновременно
+<AccordionRoot type="multiple">
+  <AccordionItem value="a">
+    <AccordionTrigger>Секция A</AccordionTrigger>
+    <AccordionContent>Содержимое A</AccordionContent>
+  </AccordionItem>
+</AccordionRoot>
+```
+
+## Props
+
+### AccordionRoot
+
+| Проп | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `type` | `'single' \| 'multiple'` | — | Режим работы |
+| `collapsible` | `boolean` | `false` | Разрешить закрыть все (для `single`) |
+| `value` | `string \| string[]` | — | Управляемое состояние |
+| `defaultValue` | `string \| string[]` | — | Начальное значение |
+| `onValueChange` | `(value) => void` | — | Колбэк изменения |
+| `className` | `string` | — | CSS-классы |
+
+### AccordionItem
+
+| Проп | Тип | Описание |
+|------|-----|----------|
+| `value` | `string` | Уникальный ID секции |
+| `disabled` | `boolean` | Отключить секцию |
+| `className` | `string` | CSS-классы |
+
+### AccordionTrigger / AccordionContent
+
+Наследуют пропсы `button` и `div` соответственно. Trigger содержит автоматический чеврон с поворотом. Content имеет встроенную анимацию.
+
+## Examples
+
+### Управляемое состояние
+
+```tsx
+const [open, setOpen] = useState('section-1')
+
+<AccordionRoot type="single" value={open} onValueChange={setOpen}>
+  <AccordionItem value="section-1">
+    <AccordionTrigger>Первая</AccordionTrigger>
+    <AccordionContent>Контент</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="section-2">
+    <AccordionTrigger>Вторая</AccordionTrigger>
+    <AccordionContent>Контент</AccordionContent>
+  </AccordionItem>
+</AccordionRoot>
+```
+
+### FAQ с отключенным пунктом
+
+```tsx
+<AccordionRoot type="single" collapsible defaultValue="faq-1">
+  <AccordionItem value="faq-1">
+    <AccordionTrigger>Как установить?</AccordionTrigger>
+    <AccordionContent>npm install vibe-ui-kit</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="faq-2" disabled>
+    <AccordionTrigger>В разработке</AccordionTrigger>
+    <AccordionContent>Скоро будет доступно</AccordionContent>
+  </AccordionItem>
+</AccordionRoot>
+```

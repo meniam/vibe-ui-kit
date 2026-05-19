@@ -112,7 +112,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Интерактивный пример. Используй Controls внизу для изменения view, side, showArrow и других пропсов.',
+        story:
+          'Интерактивный пример. Используй Controls внизу для изменения view, side, showArrow и других пропсов.',
       },
     },
   },
@@ -134,7 +135,8 @@ export const WithArrow: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`showArrow={true}` добавляет стрелку одного цвета с панелью подсказки. Цвет стрелки соответствует `view`.',
+        story:
+          '`showArrow={true}` добавляет стрелку одного цвета с панелью подсказки. Цвет стрелки соответствует `view`.',
       },
     },
   },
@@ -154,7 +156,8 @@ export const AllViews: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Шесть цветовых вариантов: `default` — нейтральный тёмный, `info` — синий, `success` — зелёный, `warning` — жёлтый, `danger` — красный, `muted` — серый.',
+        story:
+          'Шесть цветовых вариантов: `default` — нейтральный тёмный, `info` — синий, `success` — зелёный, `warning` — жёлтый, `danger` — красный, `muted` — серый.',
       },
     },
   },
@@ -176,7 +179,8 @@ export const AllSides: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Четыре позиции подсказки. Radix автоматически меняет позицию при нехватке места в viewport.',
+        story:
+          'Четыре позиции подсказки. Radix автоматически меняет позицию при нехватке места в viewport.',
       },
     },
   },
@@ -198,7 +202,8 @@ export const ComposableAPI: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Составной API через `TooltipRoot`, `TooltipTrigger`, `TooltipContent` — для сложного HTML-содержимого внутри подсказки.',
+        story:
+          'Составной API через `TooltipRoot`, `TooltipTrigger`, `TooltipContent` — для сложного HTML-содержимого внутри подсказки.',
       },
     },
   },
@@ -223,7 +228,8 @@ export const OnDisabledButton: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Для показа тултипа над disabled-кнопкой оберни её в `<span tabIndex={0}>` — иначе hover-события не пройдут.',
+        story:
+          'Для показа тултипа над disabled-кнопкой оберни её в `<span tabIndex={0}>` — иначе hover-события не пройдут.',
       },
     },
   },

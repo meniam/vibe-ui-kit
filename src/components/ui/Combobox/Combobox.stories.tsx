@@ -52,7 +52,8 @@ const meta: Meta<typeof Combobox> = {
       },
     },
     onValueChange: {
-      description: 'Колбэк при выборе или сбросе значения. Получает пустую строку при повторном выборе.',
+      description:
+        'Колбэк при выборе или сбросе значения. Получает пустую строку при повторном выборе.',
       control: false,
       table: {
         type: { summary: '(value: string) => void' },
@@ -128,7 +129,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Базовый Combobox с поиском по списку. Повторный клик на выбранном элементе снимает выделение.',
+        story:
+          'Базовый Combobox с поиском по списку. Повторный клик на выбранном элементе снимает выделение.',
       },
     },
   },
@@ -156,7 +158,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров триггера: `xs` (h-8), `sm` (h-9), `md` (h-10), `lg` (h-11), `xl` (h-12). Размер не влияет на содержимое дропдауна.',
+        story:
+          'Пять размеров триггера: `xs` (h-8), `sm` (h-9), `md` (h-10), `lg` (h-11), `xl` (h-12). Размер не влияет на содержимое дропдауна.',
       },
     },
   },

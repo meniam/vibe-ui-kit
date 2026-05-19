@@ -25,7 +25,13 @@ export interface SelectTriggerProps extends Omit<
   size?: SelectSize
 }
 
-export function SelectTrigger({ variant, size, className, children, ...props }: SelectTriggerProps) {
+export function SelectTrigger({
+  variant,
+  size,
+  className,
+  children,
+  ...props
+}: SelectTriggerProps) {
   return (
     <RadixSelect.Trigger className={cn(selectTrigger({ variant, size }), className)} {...props}>
       {children}

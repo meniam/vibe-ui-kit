@@ -77,7 +77,8 @@ const meta: Meta<typeof Item> = {
       },
     },
     selected: {
-      description: 'Активное/выбранное состояние. Закрашивает фон по variant и делает текст полужирным.',
+      description:
+        'Активное/выбранное состояние. Закрашивает фон по variant и делает текст полужирным.',
       control: 'boolean',
       table: {
         defaultValue: { summary: 'false' },
@@ -141,7 +142,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Десять цветовых палитр. Hover-цвет и выбранный фон берутся из соответствующего variant.',
+        story:
+          'Десять цветовых палитр. Hover-цвет и выбранный фон берутся из соответствующего variant.',
       },
     },
   },
@@ -174,7 +176,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров от `xs` (min-h-6) до `xl` (min-h-10). Размер влияет на padding, gap и высоту строки.',
+        story:
+          'Пять размеров от `xs` (min-h-6) до `xl` (min-h-10). Размер влияет на padding, gap и высоту строки.',
       },
     },
   },
@@ -194,7 +197,8 @@ export const Selected: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`selected={true}` применяет compound variant: фоновый цвет по palette и `font-medium`. Используй для активного пункта меню или навигации.',
+        story:
+          '`selected={true}` применяет compound variant: фоновый цвет по palette и `font-medium`. Используй для активного пункта меню или навигации.',
       },
     },
   },
@@ -215,7 +219,8 @@ export const WithDescription: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Prop `description` добавляет вторичный текст под основной меткой. Используй для настроек, профилей или расширенных меню.',
+        story:
+          'Prop `description` добавляет вторичный текст под основной меткой. Используй для настроек, профилей или расширенных меню.',
       },
     },
   },
@@ -235,7 +240,8 @@ export const WithIcons: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`startIcon` отображается слева через `[data-icon]`, `endIcon` — справа с `ml-auto`. Иконки авто-масштабируются до 16×16.',
+        story:
+          '`startIcon` отображается слева через `[data-icon]`, `endIcon` — справа с `ml-auto`. Иконки авто-масштабируются до 16×16.',
       },
     },
   },
@@ -262,7 +268,8 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`disabled` устанавливает `aria-disabled="true"` и снижает opacity. Элемент остаётся в DOM, но визуально недоступен.',
+        story:
+          '`disabled` устанавливает `aria-disabled="true"` и снижает opacity. Элемент остаётся в DOM, но визуально недоступен.',
       },
     },
   },

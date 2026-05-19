@@ -90,7 +90,8 @@ export const Single: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`mode="single"` — стандартный date picker. Текущая дата подсвечивается серым, выбранная — синим. Используй с `useState<Date | undefined>`.',
+        story:
+          '`mode="single"` — стандартный date picker. Текущая дата подсвечивается серым, выбранная — синим. Используй с `useState<Date | undefined>`.',
       },
     },
   },
@@ -108,7 +109,8 @@ export const Range: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`mode="range"` — выбор диапазона дат. Первый клик фиксирует начало, второй — конец. Промежуточные дни подсвечиваются `primary-100`.',
+        story:
+          '`mode="range"` — выбор диапазона дат. Первый клик фиксирует начало, второй — конец. Промежуточные дни подсвечиваются `primary-100`.',
       },
     },
   },
@@ -122,7 +124,8 @@ export const Multiple: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`mode="multiple"` — произвольный выбор нескольких дат. Повторный клик снимает выделение. Используй для планировщиков встреч и расписаний.',
+        story:
+          '`mode="multiple"` — произвольный выбор нескольких дат. Повторный клик снимает выделение. Используй для планировщиков встреч и расписаний.',
       },
     },
   },
@@ -136,7 +139,8 @@ export const WithoutOutsideDays: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`showOutsideDays={false}` скрывает дни соседних месяцев, делая сетку компактнее. Используй, когда важна чистота интерфейса.',
+        story:
+          '`showOutsideDays={false}` скрывает дни соседних месяцев, делая сетку компактнее. Используй, когда важна чистота интерфейса.',
       },
     },
   },

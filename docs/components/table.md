@@ -1,135 +1,193 @@
 # Table
 
-Набор семантических компонентов для построения таблиц: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`. Обёртка автоматически добавляет горизонтальный скролл.
+Семантическая HTML-таблица с адаптивной горизонтальной прокруткой.
 
----
-
-## Использование
+## Импорт
 
 ```tsx
 import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableFooter,
-  TableRow,
-  TableHead,
-  TableCell,
-  TableCaption,
+  Table, TableHeader, TableBody, TableFooter,
+  TableRow, TableHead, TableCell, TableCaption
 } from 'vibe-ui-kit'
+```
 
-// Базовая таблица
+## Базовое использование
+
+```tsx
 <Table>
-  <TableCaption>Список пользователей</TableCaption>
   <TableHeader>
     <TableRow>
       <TableHead>Имя</TableHead>
-      <TableHead>Email</TableHead>
-      <TableHead>Роль</TableHead>
+      <TableHead>Статус</TableHead>
+      <TableHead className="text-right">Сумма</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell>Иван Иванов</TableCell>
-      <TableCell>ivan@example.com</TableCell>
-      <TableCell>Администратор</TableCell>
-    </TableRow>
-    <TableRow>
-      <TableCell>Мария Петрова</TableCell>
-      <TableCell>maria@example.com</TableCell>
-      <TableCell>Редактор</TableCell>
+      <TableCell>Иван Петров</TableCell>
+      <TableCell><Badge variant="success">Активен</Badge></TableCell>
+      <TableCell className="text-right">$250</TableCell>
     </TableRow>
   </TableBody>
   <TableFooter>
     <TableRow>
       <TableCell colSpan={2}>Итого</TableCell>
-      <TableCell>2 пользователя</TableCell>
+      <TableCell className="text-right">$500</TableCell>
     </TableRow>
   </TableFooter>
 </Table>
-
-// Выделение строки (data-[state=selected])
-<TableRow data-state="selected">
-  <TableCell>...</TableCell>
-</TableRow>
 ```
 
----
+## Компоненты
 
-## Пропсы
+| Компонент | Элемент | Описание |
+|-----------|---------|----------|
+| `Table` | `<table>` + обёртка | Авто-обёртка с `overflow-auto` |
+| `TableHeader` | `<thead>` | Заголовочная секция |
+| `TableBody` | `<tbody>` | Тело таблицы |
+| `TableFooter` | `<tfoot>` | Футер (итоги) |
+| `TableRow` | `<tr>` | Строка с hover-эффектом |
+| `TableHead` | `<th>` | Ячейка заголовка |
+| `TableCell` | `<td>` | Ячейка данных |
+| `TableCaption` | `<caption>` | Подпись таблицы |
 
-Каждый компонент принимает стандартные HTML-атрибуты соответствующего элемента и `className`.
+## Особенности
 
-| Компонент        | HTML-элемент | Базовые атрибуты                                |
-| ---------------- | ------------ | ----------------------------------------------- |
-| `Table`          | `<table>`    | `HTMLAttributes<HTMLTableElement>`              |
-| `TableHeader`    | `<thead>`    | `HTMLAttributes<HTMLTableSectionElement>`       |
-| `TableBody`      | `<tbody>`    | `HTMLAttributes<HTMLTableSectionElement>`       |
-| `TableFooter`    | `<tfoot>`    | `HTMLAttributes<HTMLTableSectionElement>`       |
-| `TableRow`       | `<tr>`       | `HTMLAttributes<HTMLTableRowElement>`           |
-| `TableHead`      | `<th>`       | `ThHTMLAttributes<HTMLTableCellElement>`        |
-| `TableCell`      | `<td>`       | `TdHTMLAttributes<HTMLTableCellElement>`        |
-| `TableCaption`   | `<caption>`  | `HTMLAttributes<HTMLTableCaptionElement>`       |
+- **Адаптивность**: Table автоматически оборачивается в `div` с `overflow-auto`
+- **Hover**: `TableRow` подсвечивается при наведении
+- **Selected**: `data-[state=selected]` для выделенных строк
 
----
+## С выделенными строками
 
-## Стили по умолчанию
-
-| Компонент      | Ключевые классы                                              |
-| -------------- | ------------------------------------------------------------ |
-| `Table`        | `w-full caption-bottom text-sm`, обёрнут в `overflow-auto`  |
-| `TableHeader`  | Нижняя граница у строк `border-default-200`                 |
-| `TableBody`    | Последняя строка без нижней границы                         |
-| `TableFooter`  | `bg-default-50`, верхняя граница                            |
-| `TableRow`     | Нижняя граница, `hover:bg-default-50`, `selected:bg-default-100` |
-| `TableHead`    | `h-10 px-2`, текст `text-default-500 font-medium`           |
-| `TableCell`    | `p-2 align-middle`                                          |
-| `TableCaption` | `mt-4 text-sm text-default-500`                             |
-
----
-
-## Экспорты
-
-```ts
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableFooter,
-  TableRow,
-  TableHead,
-  TableCell,
-  TableCaption,
-} from 'vibe-ui-kit'
-
-import type {
-  TableProps,
-  TableHeaderProps,
-  TableBodyProps,
-  TableFooterProps,
-  TableRowProps,
-  TableHeadProps,
-  TableCellProps,
-  TableCaptionProps,
-} from 'vibe-ui-kit'
-
-// tv()-конфиги для расширения
-import {
-  tableRoot,
-  tableHeader,
-  tableBody,
-  tableFooter,
-  tableRow,
-  tableHead,
-  tableCell,
-  tableCaption,
-} from 'vibe-ui-kit'
+```tsx
+<TableBody>
+  {users.map(user => (
+    <TableRow
+      key={user.id}
+      data-state={selectedId === user.id ? 'selected' : undefined}
+      onClick={() => setSelectedId(user.id)}
+      className="cursor-pointer"
+    >
+      <TableCell>{user.name}</TableCell>
+      <TableCell>{user.email}</TableCell>
+    </TableRow>
+  ))}
+</TableBody>
 ```
 
----
+## С действиями
 
-## Смотрите также
+```tsx
+<TableBody>
+  <TableRow>
+    <TableCell>Проект Alpha</TableCell>
+    <TableCell>
+      <div className="flex gap-2">
+        <Button mode="utility" size="sm"><EditIcon /></Button>
+        <Button mode="utility" size="sm" variant="danger"><TrashIcon /></Button>
+      </div>
+    </TableCell>
+  </TableRow>
+</TableBody>
+```
 
-- [../props.md](../props.md) — variant, mode, size, disabled, icons
-- [../colors.md](../colors.md) — цветовая палитра
-- `src/components/ui/Table/Table.tsx` — реализация
+## С Badge статусами
+
+```tsx
+<TableCell>
+  <Badge
+    variant={{
+      active: 'success',
+      pending: 'warning',
+      archived: 'muted'
+    }[order.status]}
+  >
+    {order.status}
+  </Badge>
+</TableCell>
+```
+
+## С сортировкой (вручную)
+
+```tsx
+<TableHead
+  className="cursor-pointer"
+  onClick={() => setSort(sort === 'asc' ? 'desc' : 'asc')}
+>
+  Имя {sort === 'asc' ? '↑' : '↓'}
+</TableHead>
+```
+
+## С пустым состоянием
+
+```tsx
+<TableBody>
+  {data.length === 0 ? (
+    <TableRow>
+      <TableCell colSpan={3} className="text-center py-8">
+        <Empty description="Нет данных" />
+      </TableCell>
+    </TableRow>
+  ) : (
+    data.map(row => <TableRow key={row.id}>...</TableRow>)
+  )}
+</TableBody>
+```
+
+## С Checkbox для выбора
+
+```tsx
+<TableHeader>
+  <TableRow>
+    <TableHead className="w-10">
+      <Checkbox
+        checked={selectedAll}
+        onCheckedChange={toggleAll}
+      />
+    </TableHead>
+    <TableHead>Имя</TableHead>
+  </TableRow>
+</TableHeader>
+<TableBody>
+  {items.map(item => (
+    <TableRow key={item.id}>
+      <TableCell>
+        <Checkbox
+          checked={selected.has(item.id)}
+          onCheckedChange={() => toggle(item.id)}
+        />
+      </TableCell>
+      <TableCell>{item.name}</TableCell>
+    </TableRow>
+  ))}
+</TableBody>
+```
+
+## DataTable
+
+Для сложных таблиц с сортировкой, фильтрами, пагинацией:
+
+```tsx
+import { DataTable, createColumnHelper } from 'vibe-ui-kit'
+
+const columnHelper = createColumnHelper<User>()
+
+const columns = [
+  columnHelper.accessor('name', {
+    header: 'Имя',
+  }),
+  columnHelper.accessor('status', {
+    header: 'Статус',
+    cell: info => <Badge variant={info.getValue()}>{info.getValue()}</Badge>,
+  }),
+  columnHelper.display({
+    id: 'actions',
+    header: '',
+    cell: info => (
+      <Button mode="utility" size="sm"><EditIcon /></Button>
+    ),
+  }),
+]
+
+<DataTable data={users} columns={columns} />
+```

@@ -57,7 +57,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Стандартная пагинация с кнопками Previous/Next и нумерованными страницами. `isActive` выделяет текущую страницу тёмным фоном.',
+        story:
+          'Стандартная пагинация с кнопками Previous/Next и нумерованными страницами. `isActive` выделяет текущую страницу тёмным фоном.',
       },
     },
   },
@@ -89,7 +90,8 @@ export const WithEllipsis: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`PaginationEllipsis` («…») скрывает диапазоны страниц. Используй для пагинации с большим числом страниц: первая, …, текущая ±1, …, последняя.',
+        story:
+          '`PaginationEllipsis` («…») скрывает диапазоны страниц. Используй для пагинации с большим числом страниц: первая, …, текущая ±1, …, последняя.',
       },
     },
   },
@@ -137,7 +139,8 @@ export const PrimaryVariant: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`variant="primary"` убирает рамку у неактивных страниц и меняет активный фон на `primary-600`. Используй для акцентной пагинации.',
+        story:
+          '`variant="primary"` убирает рамку у неактивных страниц и меняет активный фон на `primary-600`. Используй для акцентной пагинации.',
       },
     },
   },
@@ -169,7 +172,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров: от `xs` (h-7) до `xl` (h-11). Размер задаётся на `PaginationLink`, `PaginationPrevious` и `PaginationNext`.',
+        story:
+          'Пять размеров: от `xs` (h-7) до `xl` (h-11). Размер задаётся на `PaginationLink`, `PaginationPrevious` и `PaginationNext`.',
       },
     },
   },

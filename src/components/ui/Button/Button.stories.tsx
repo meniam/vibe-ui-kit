@@ -32,7 +32,18 @@ const meta: Meta<typeof Button> = {
     variant: {
       description: 'Цветовая палитра кнопки.',
       control: 'select',
-      options: ['default', 'primary', 'secondary', 'success', 'warning', 'danger', 'info', 'light', 'dark', 'muted'],
+      options: [
+        'default',
+        'primary',
+        'secondary',
+        'success',
+        'warning',
+        'danger',
+        'info',
+        'light',
+        'dark',
+        'muted',
+      ],
       table: {
         defaultValue: { summary: 'primary' },
         type: { summary: 'ButtonVariant' },
@@ -57,9 +68,22 @@ const meta: Meta<typeof Button> = {
       },
     },
     hoverVariant: {
-      description: 'Переопределяет цветовую палитру только при hover. Работает с `solid` и `outline`.',
+      description:
+        'Переопределяет цветовую палитру только при hover. Работает с `solid` и `outline`.',
       control: 'select',
-      options: [undefined, 'default', 'primary', 'secondary', 'success', 'warning', 'danger', 'info', 'light', 'dark', 'muted'],
+      options: [
+        undefined,
+        'default',
+        'primary',
+        'secondary',
+        'success',
+        'warning',
+        'danger',
+        'info',
+        'light',
+        'dark',
+        'muted',
+      ],
       table: {
         defaultValue: { summary: 'undefined' },
         type: { summary: 'ButtonVariant' },
@@ -73,7 +97,8 @@ const meta: Meta<typeof Button> = {
       },
     },
     startIcon: {
-      description: 'Иконка перед текстом. Авто-размер через `[data-icon]`. В `utility` mode не используется — передавай иконку как `children`.',
+      description:
+        'Иконка перед текстом. Авто-размер через `[data-icon]`. В `utility` mode не используется — передавай иконку как `children`.',
       control: false,
     },
     endIcon: {
@@ -88,7 +113,8 @@ const meta: Meta<typeof Button> = {
       },
     },
     tooltip: {
-      description: 'Текст тултипа. Записывается в `data-tooltip-text-value` для внешнего tooltip-провайдера.',
+      description:
+        'Текст тултипа. Записывается в `data-tooltip-text-value` для внешнего tooltip-провайдера.',
       control: 'text',
     },
     tooltipArrow: {
@@ -140,7 +166,8 @@ export const AllVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Десять цветовых палитр в режиме `solid`. `primary` — основной CTA, `danger` — деструктивные действия, `muted` — неактивные/вспомогательные.',
+        story:
+          'Десять цветовых палитр в режиме `solid`. `primary` — основной CTA, `danger` — деструктивные действия, `muted` — неактивные/вспомогательные.',
       },
     },
   },
@@ -167,16 +194,25 @@ export const AllModes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Шесть визуальных режимов на `primary` варианте. `solid` и `outline` — для явных действий, `ghost` и `link` — для второстепенных, `close` — системная кнопка-крест, `utility` — иконка без текста.',
+        story:
+          'Шесть визуальных режимов на `primary` варианте. `solid` и `outline` — для явных действий, `ghost` и `link` — для второстепенных, `close` — системная кнопка-крест, `utility` — иконка без текста.',
       },
     },
   },
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="primary" mode="solid">Solid</Button>
-      <Button variant="primary" mode="outline">Outline</Button>
-      <Button variant="primary" mode="ghost">Ghost</Button>
-      <Button variant="primary" mode="link">Link</Button>
+      <Button variant="primary" mode="solid">
+        Solid
+      </Button>
+      <Button variant="primary" mode="outline">
+        Outline
+      </Button>
+      <Button variant="primary" mode="ghost">
+        Ghost
+      </Button>
+      <Button variant="primary" mode="link">
+        Link
+      </Button>
       <Button mode="close">✕</Button>
       <Button mode="utility">⚙</Button>
     </div>
@@ -190,7 +226,8 @@ export const AllSizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Пять размеров: высота от `h-8` (xs) до `h-12` (xl). Размер иконок масштабируется автоматически.',
+        story:
+          'Пять размеров: высота от `h-8` (xs) до `h-12` (xl). Размер иконок масштабируется автоматически.',
       },
     },
   },
@@ -212,14 +249,30 @@ export const OutlineVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Все цветовые палитры в режиме `outline`. Используй для второстепенных действий рядом с `solid` CTA.',
+        story:
+          'Все цветовые палитры в режиме `outline`. Используй для второстепенных действий рядом с `solid` CTA.',
       },
     },
   },
   render: () => (
     <div className="flex flex-wrap gap-2">
-      {(['default','primary','secondary','success','warning','danger','info','light','dark','muted'] as const).map(v => (
-        <Button key={v} variant={v} mode="outline">{v.charAt(0).toUpperCase() + v.slice(1)}</Button>
+      {(
+        [
+          'default',
+          'primary',
+          'secondary',
+          'success',
+          'warning',
+          'danger',
+          'info',
+          'light',
+          'dark',
+          'muted',
+        ] as const
+      ).map((v) => (
+        <Button key={v} variant={v} mode="outline">
+          {v.charAt(0).toUpperCase() + v.slice(1)}
+        </Button>
       ))}
     </div>
   ),
@@ -232,14 +285,30 @@ export const GhostVariants: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Ghost-кнопки: прозрачны по умолчанию, цвет появляется только при hover. Хорошо подходят для тулбаров и контекстных действий.',
+        story:
+          'Ghost-кнопки: прозрачны по умолчанию, цвет появляется только при hover. Хорошо подходят для тулбаров и контекстных действий.',
       },
     },
   },
   render: () => (
     <div className="flex flex-wrap gap-2">
-      {(['default','primary','secondary','success','warning','danger','info','light','dark','muted'] as const).map(v => (
-        <Button key={v} variant={v} mode="ghost">{v.charAt(0).toUpperCase() + v.slice(1)}</Button>
+      {(
+        [
+          'default',
+          'primary',
+          'secondary',
+          'success',
+          'warning',
+          'danger',
+          'info',
+          'light',
+          'dark',
+          'muted',
+        ] as const
+      ).map((v) => (
+        <Button key={v} variant={v} mode="ghost">
+          {v.charAt(0).toUpperCase() + v.slice(1)}
+        </Button>
       ))}
     </div>
   ),
@@ -252,7 +321,8 @@ export const Loading: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`loading={true}` показывает Spinner, устанавливает `cursor-wait` и блокирует клик. startIcon скрывается.',
+        story:
+          '`loading={true}` показывает Spinner, устанавливает `cursor-wait` и блокирует клик. startIcon скрывается.',
       },
     },
   },
@@ -267,7 +337,8 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`disabled` снижает opacity до 50% и блокирует взаимодействие. Для `<a>` проставляется `aria-disabled="true"`.',
+        story:
+          '`disabled` снижает opacity до 50% и блокирует взаимодействие. Для `<a>` проставляется `aria-disabled="true"`.',
       },
     },
   },
@@ -284,16 +355,25 @@ export const WithIcons: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Иконки авто-масштабируются через `[data-icon]`. `startIcon` скрывается при `loading`. `endIcon` — для индикаторов направления.',
+        story:
+          'Иконки авто-масштабируются через `[data-icon]`. `startIcon` скрывается при `loading`. `endIcon` — для индикаторов направления.',
       },
     },
   },
   render: () => (
     <div className="flex flex-wrap gap-2">
-      <Button variant="success" startIcon={<span>＋</span>}>Добавить</Button>
-      <Button variant="danger" mode="outline" startIcon={<span>🗑</span>}>Удалить</Button>
-      <Button variant="default" mode="outline" endIcon={<span>→</span>}>Далее</Button>
-      <Button variant="default" mode="outline" startIcon={<span>⚙</span>} endIcon={<span>▾</span>}>Настройки</Button>
+      <Button variant="success" startIcon={<span>＋</span>}>
+        Добавить
+      </Button>
+      <Button variant="danger" mode="outline" startIcon={<span>🗑</span>}>
+        Удалить
+      </Button>
+      <Button variant="default" mode="outline" endIcon={<span>→</span>}>
+        Далее
+      </Button>
+      <Button variant="default" mode="outline" startIcon={<span>⚙</span>} endIcon={<span>▾</span>}>
+        Настройки
+      </Button>
     </div>
   ),
 }
@@ -305,17 +385,28 @@ export const UtilityMode: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`mode="utility"` — квадратная кнопка для иконки. Передавай иконку как `children`, а не `startIcon`. Размер иконки масштабируется по `size`.',
+        story:
+          '`mode="utility"` — квадратная кнопка для иконки. Передавай иконку как `children`, а не `startIcon`. Размер иконки масштабируется по `size`.',
       },
     },
   },
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
-      <Button mode="utility" variant="default" size="xs">⚙</Button>
-      <Button mode="utility" variant="primary" size="sm">✎</Button>
-      <Button mode="utility" variant="danger" size="md">🗑</Button>
-      <Button mode="utility" variant="success" size="lg">✓</Button>
-      <Button mode="utility" variant="warning" size="xl">⚠</Button>
+      <Button mode="utility" variant="default" size="xs">
+        ⚙
+      </Button>
+      <Button mode="utility" variant="primary" size="sm">
+        ✎
+      </Button>
+      <Button mode="utility" variant="danger" size="md">
+        🗑
+      </Button>
+      <Button mode="utility" variant="success" size="lg">
+        ✓
+      </Button>
+      <Button mode="utility" variant="warning" size="xl">
+        ⚠
+      </Button>
     </div>
   ),
 }
@@ -327,7 +418,8 @@ export const WithHoverVariant: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`hoverVariant` меняет цветовую палитру только при hover. Используй для деструктивных действий в таблицах — нейтральный вид по умолчанию, красный при наведении.',
+        story:
+          '`hoverVariant` меняет цветовую палитру только при hover. Используй для деструктивных действий в таблицах — нейтральный вид по умолчанию, красный при наведении.',
       },
     },
   },
@@ -353,7 +445,8 @@ export const AsLink: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'При наличии `href` компонент рендерится как `<a>` и принимает все атрибуты якоря (`target`, `rel`, и т.д.). Семантика и стиль сохраняются.',
+        story:
+          'При наличии `href` компонент рендерится как `<a>` и принимает все атрибуты якоря (`target`, `rel`, и т.д.). Семантика и стиль сохраняются.',
       },
     },
   },

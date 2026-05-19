@@ -99,7 +99,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Простое меню с иконками и деструктивным пунктом. `variant="destructive"` окрашивает пункт в красный и меняет hover-состояние.',
+        story:
+          'Простое меню с иконками и деструктивным пунктом. `variant="destructive"` окрашивает пункт в красный и меняет hover-состояние.',
       },
     },
   },
@@ -136,7 +137,8 @@ export const Basic: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`DropdownMenuGroup` + `DropdownMenuLabel` группируют пункты по смыслу. `DropdownMenuSeparator` визуально разделяет секции.',
+        story:
+          '`DropdownMenuGroup` + `DropdownMenuLabel` группируют пункты по смыслу. `DropdownMenuSeparator` визуально разделяет секции.',
       },
     },
   },
@@ -180,7 +182,8 @@ export const WithShortcuts: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`DropdownMenuShortcut` отображает горячую клавишу справа от пункта. Только визуальный элемент — обработку нажатий нужно реализовать отдельно.',
+        story:
+          '`DropdownMenuShortcut` отображает горячую клавишу справа от пункта. Только визуальный элемент — обработку нажатий нужно реализовать отдельно.',
       },
     },
   },
@@ -250,7 +253,8 @@ export const WithSubmenu: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`DropdownMenuSub` + `DropdownMenuSubTrigger` + `DropdownMenuSubContent` создают вложенное подменю. Открывается при наведении на триггер с иконкой стрелки.',
+        story:
+          '`DropdownMenuSub` + `DropdownMenuSubTrigger` + `DropdownMenuSubContent` создают вложенное подменю. Открывается при наведении на триггер с иконкой стрелки.',
       },
     },
   },
@@ -323,7 +327,8 @@ export const WithCheckboxes: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`DropdownMenuCheckboxItem` с управляемым состоянием `checked`. Используй для переключения видимости элементов UI или настроек отображения.',
+        story:
+          '`DropdownMenuCheckboxItem` с управляемым состоянием `checked`. Используй для переключения видимости элементов UI или настроек отображения.',
       },
     },
   },
@@ -361,7 +366,8 @@ export const WithRadio: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`DropdownMenuRadioGroup` + `DropdownMenuRadioItem` — для выбора одного значения из нескольких. Текущее значение отмечается галочкой справа.',
+        story:
+          '`DropdownMenuRadioGroup` + `DropdownMenuRadioItem` — для выбора одного значения из нескольких. Текущее значение отмечается галочкой справа.',
       },
     },
   },
@@ -375,7 +381,8 @@ export const Destructive: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`variant="destructive"` на `DropdownMenuItem` — красный текст и красный hover-фон. Используй для необратимых действий (удаление, сброс).',
+        story:
+          '`variant="destructive"` на `DropdownMenuItem` — красный текст и красный hover-фон. Используй для необратимых действий (удаление, сброс).',
       },
     },
   },

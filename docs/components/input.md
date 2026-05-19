@@ -1,115 +1,127 @@
 # Input
 
-Текстовое поле ввода с поддержкой вариантов цвета (`variant`), размеров, иконок, режима `inline`, floating-label (`material`) и состояний `disabled`/`readOnly`.
+Поле ввода текста с вариантами цвета, размерами, иконками и material-режимом.
 
----
-
-## Использование
+## Импорт
 
 ```tsx
 import { Input } from 'vibe-ui-kit'
-
-// Базовое
-<Input placeholder="Введите текст" />
-
-// Варианты состояния
-<Input variant="danger" placeholder="Ошибка валидации" />
-<Input variant="success" placeholder="Успешно" />
-
-// С иконками
-<Input startIcon={<SearchIcon />} placeholder="Поиск" />
-<Input endIcon={<EyeIcon />} type="password" placeholder="Пароль" />
-
-// Состояния
-<Input disabled placeholder="Недоступно" />
-<Input readOnly value="Только чтение" />
-
-// Inline — ширина по содержимому
-<Input mode="inline" placeholder="Кол-во" />
-
-// Material floating label
-<Input material placeholder="Email" name="email" />
-<Input material startIcon={<UserIcon />} placeholder="Имя" name="name" />
 ```
 
----
+## Базовое использование
+
+```tsx
+<Input placeholder="Введите имя" />
+<Input type="password" placeholder="Пароль" />
+<Input type="email" disabled value="disabled@example.com" />
+```
 
 ## Пропсы
 
-| Проп          | Тип             | По умолчанию | Описание                                              |
-| ------------- | --------------- | ------------ | ----------------------------------------------------- |
-| `variant`     | `InputVariant`  | `'default'`  | Цвет рамки и фокус-кольца                             |
-| `size`        | `InputSize`     | `'md'`       | Размер поля: xs, sm, md, lg, xl                       |
-| `mode`        | `InputMode`     | `'default'`  | `default` — полная ширина, `inline` — авто-ширина     |
-| `disabled`    | `boolean`       | `false`      | Отключает поле, добавляет `aria-disabled`             |
-| `readOnly`    | `boolean`       | `false`      | Только чтение, добавляет `aria-readonly`              |
-| `startIcon`   | `ReactNode`     | —            | Иконка слева                                          |
-| `endIcon`     | `ReactNode`     | —            | Иконка справа                                         |
-| `material`    | `boolean`       | `false`      | Floating label — метка анимируется из `placeholder`   |
-| `ref`         | `Ref<HTMLInputElement>` | — | Прямая ссылка на input-элемент                      |
-| `className`   | `string`        | —            | Дополнительные CSS-классы                             |
+| Prop | Тип | Default | Описание |
+|------|-----|---------|----------|
+| variant | `default` \| `muted` \| `info` \| `success` \| `warning` \| `danger` | `default` | Цвет рамки и фокуса |
+| mode | `default` \| `inline` | `default` | Ширина: full-width или auto |
+| size | `xs` \| `sm` \| `md` \| `lg` \| `xl` | `md` | Размер поля |
+| startIcon | `ReactNode` | — | Иконка слева внутри поля |
+| endIcon | `ReactNode` | — | Иконка справа внутри поля |
+| material | `boolean` | `false` | Плавающий лейбл (требует placeholder) |
+| disabled | `boolean` | `false` | Отключено |
+| readOnly | `boolean` | `false` | Только чтение |
 
-Остальные пропсы — стандартные `React.InputHTMLAttributes<HTMLInputElement>` (кроме `size`, `disabled`, `readOnly`).
+## Варианты цвета (variant)
 
----
+Используйте семантические варианты для валидации или статуса:
 
-## variant — цвет
-
-| variant   | Использование                          |
-| --------- | -------------------------------------- |
-| `default` | Стандартное поле                       |
-| `muted`   | Приглушённое, чуть серее фон           |
-| `info`    | Информационный контекст                |
-| `success` | Успешная валидация                     |
-| `warning` | Предупреждение                         |
-| `danger`  | Ошибка валидации                       |
-
----
-
-## size
-
-| size | Высота | Текст    |
-| ---- | ------ | -------- |
-| `xs` | h-8    | text-xs  |
-| `sm` | h-9    | text-sm  |
-| `md` | h-10   | text-md  |
-| `lg` | h-11   | text-lg  |
-| `xl` | h-12   | text-xl  |
-
-Высота совпадает с Button — для выравнивания в формах.
-
----
-
-## Иконки
-
-При наличии `startIcon` или `endIcon` компонент оборачивается в `<div class="relative">`. Иконки позиционируются абсолютно и оборачиваются в `<span data-icon="true">` для единообразного размера `w-4 h-4`.
-
----
-
-## Material floating label
-
-При `material={true}` `placeholder` становится плавающей меткой над полем:
-
-- Компонент добавляет `peer` к `<input>` и рендерит `<label>` рядом.
-- Метка анимируется вверх при фокусе или наличии значения.
-- `id` берётся из `id` или `name`. При использовании `startIcon` метка корректно смещается.
-
----
-
-## Экспорты
-
-```ts
-import { Input } from 'vibe-ui-kit'
-import type { InputProps, InputVariant, InputSize, InputMode } from 'vibe-ui-kit'
-
-// tv()-конфиги
-import { input, inputWrapper, inputIconSlot, inputIconInner, materialLabel } from 'vibe-ui-kit'
+```tsx
+<Input variant="default" placeholder="Обычное поле" />
+<Input variant="muted" placeholder="Приглушённое" />
+<Input variant="info" placeholder="Информация" />
+<Input variant="success" placeholder="Успех" />
+<Input variant="warning" placeholder="Предупреждение" />
+<Input variant="danger" placeholder="Ошибка" />
 ```
 
----
+## Режимы (mode)
 
-## Смотрите также
+| Mode | Описание |
+|------|----------|
+| `default` | Полная ширина (w-full) |
+| `inline` | Авто-ширина (min-w по размеру: xs=20, sm=24, md=32, lg=40, xl=48) |
 
-- [field.md](field.md) — обёртка с label и ошибкой
-- [input-group.md](input-group.md) — составные поля с аддонами и кнопками
-- [../props.md](../props.md) — variant, size, disabled
+```tsx
+<div className="flex gap-2">
+  <Input mode="inline" size="sm" placeholder="Small" />
+  <Input mode="inline" size="md" placeholder="Medium" />
+</div>
+```
+
+## Размеры
+
+| size | Высота | padding-x | Текст |
+|------|--------|-----------|-------|
+| xs | h-8 | px-2 | text-xs |
+| sm | h-9 | px-2.5 | text-sm |
+| md | h-10 | px-3 | text-md |
+| lg | h-11 | px-3 | text-lg |
+| xl | h-12 | px-4 | text-xl |
+
+## С иконками
+
+Иконки автоматически позиционируются внутри поля:
+
+```tsx
+<Input startIcon={<SearchIcon />} placeholder="Поиск..." />
+<Input endIcon={<CheckIcon />} variant="success" />
+<Input startIcon={<UserIcon />} endIcon={<ChevronIcon />} placeholder="Выбор" />
+```
+
+## Material режим (плавающий лейбл)
+
+Placeholder превращается в плавающий лейбл при фокусе или заполнении:
+
+```tsx
+<Input material placeholder="Email" name="email" />
+<Input material placeholder="Пароль" type="password" />
+```
+
+Требования для material:
+- Обязательно `placeholder` — он становится лейблом
+- `name` или `id` для связи label с input
+
+## Состояния
+
+```tsx
+{/* Отключено */}
+<Input disabled placeholder="Недоступно" />
+
+{/* Только чтение */}
+<Input readOnly value="Нельзя редактировать" />
+
+{/* Ошибка валидации */}
+<Input variant="danger" placeholder="Неверный формат" />
+```
+
+## В форме с Field
+
+```tsx
+import { Field } from 'vibe-ui-kit'
+
+<Field label="Email" error={error} required>
+  <Input
+    type="email"
+    variant={error ? 'danger' : 'default'}
+    placeholder="name@company.com"
+  />
+</Field>
+```
+
+## Типовые комбинации
+
+| Сценарий | variant | mode | size |
+|----------|---------|------|------|
+| Основная форма | default | default | md |
+| Фильтр в таблице | default | inline | sm |
+| Поле ошибки | danger | default | md |
+| Поиск | default | default | md + startIcon |
+| Inline-редактирование | default | inline | sm |

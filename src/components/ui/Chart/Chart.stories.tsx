@@ -45,7 +45,8 @@ CSS-переменные \`--color-<key>\`. Это позволяет перед
   },
   argTypes: {
     config: {
-      description: 'Метаданные серий: `{ [key]: { label, color } }`. Генерирует CSS-переменные `--color-<key>`.',
+      description:
+        'Метаданные серий: `{ [key]: { label, color } }`. Генерирует CSS-переменные `--color-<key>`.',
       control: false,
       table: {
         type: { summary: 'ChartConfig' },
@@ -82,7 +83,8 @@ export const LineChart_: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Линейный график с тултипом. Цвета серий задаются через `ChartConfig` и используются как CSS-переменные.',
+        story:
+          'Линейный график с тултипом. Цвета серий задаются через `ChartConfig` и используются как CSS-переменные.',
       },
     },
   },
@@ -121,7 +123,8 @@ export const BarChart_: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Столбчатая диаграмма с тултипом и легендой. `ChartLegendContent` читает `label` из `config` для подписей серий.',
+        story:
+          'Столбчатая диаграмма с тултипом и легендой. `ChartLegendContent` читает `label` из `config` для подписей серий.',
       },
     },
   },

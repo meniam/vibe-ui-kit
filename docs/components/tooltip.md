@@ -1,122 +1,58 @@
 # Tooltip
 
-Основан на Radix UI `@radix-ui/react-tooltip`. Поддерживает два API: простой (одна обёртка) и составной (primitives).
+Подсказка при наведении. Требует обёртки в `TooltipProvider`.
 
-**Требование:** оберни приложение в `<TooltipProvider>` один раз (обычно в корне).
-
----
-
-## Использование
-
-### Простой API
+## Import
 
 ```tsx
-import { Tooltip, TooltipProvider } from 'vibe-ui-kit'
+import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from 'vibe-ui-kit'
+```
 
+## Usage
+
+```tsx
 <TooltipProvider>
-  <Tooltip content="Подсказка" side="top" view="default">
-    <Button>Наведи</Button>
+  <Tooltip content="Текст подсказки">
+    <Button>Наведи на меня</Button>
   </Tooltip>
 </TooltipProvider>
 ```
 
-### Составной API (для HTML-контента и сложных случаев)
+## Props
+
+| Prop | Type | Default | Описание |
+|------|------|---------|----------|
+| `content` | `ReactNode` | — | Текст подсказки (краткий вариант) |
+| `side` | `top` \| `right` \| `bottom` \| `left` | `top` | Сторона появления |
+| `align` | `start` \| `center` \| `end` | `center` | Выравнивание по оси |
+| `sideOffset` | `number` | `4` | Отступ от триггера (px) |
+| `delayDuration` | `number` | `200` | Задержка появления (ms) |
+
+## Examples
+
+### Подсказка с HTML-контентом
 
 ```tsx
-import { TooltipProvider, TooltipRoot, TooltipTrigger, TooltipContent } from 'vibe-ui-kit'
-
 <TooltipProvider>
-  <TooltipRoot>
+  <Tooltip>
     <TooltipTrigger asChild>
-      <Button>Hover</Button>
+      <IconButton icon={InfoIcon} />
     </TooltipTrigger>
-    <TooltipContent view="info" showArrow>
-      <strong>Жирный</strong> и <em>курсив</em>
+    <TooltipContent>
+      <div className="space-y-1">
+        <p className="font-medium">Заголовок</p>
+        <p className="text-muted-foreground">Подробное описание функции</p>
+      </div>
     </TooltipContent>
-  </TooltipRoot>
+  </Tooltip>
 </TooltipProvider>
 ```
 
-### Тултип на disabled-кнопке
+### Провайдер с глобальными настройками
 
 ```tsx
-<Tooltip content="Недоступно" view="muted">
-  <span tabIndex={0}>
-    <Button disabled>Нажать</Button>
-  </span>
-</Tooltip>
-```
-
----
-
-## Пропсы Tooltip (simple)
-
-| Проп            | Тип           | По умолчанию | Описание                             |
-| --------------- | ------------- | ------------ | ------------------------------------ |
-| `content`       | `ReactNode`   | —            | Содержимое тултипа                   |
-| `children`      | `ReactNode`   | —            | Триггер (должен принимать ref)       |
-| `view`          | `TooltipView` | `'default'`  | Цветовой вариант                     |
-| `side`          | `Side`        | `'top'`      | top / right / bottom / left          |
-| `sideOffset`    | `number`      | `8`          | Отступ от триггера (px)              |
-| `align`         | `Align`       | —            | start / center / end                 |
-| `showArrow`     | `boolean`     | `false`      | Стрелка-указатель                    |
-| `delayDuration` | `number`      | —            | Задержка перед показом (мс)          |
-| `open`          | `boolean`     | —            | Контролируемое состояние             |
-| `defaultOpen`   | `boolean`     | —            | Начальное состояние                  |
-| `onOpenChange`  | `fn`          | —            | Колбек изменения состояния           |
-
-## Пропсы TooltipContent (composable)
-
-Расширяет Radix `Content` + добавляет:
-
-| Проп        | Тип           | По умолчанию | Описание          |
-| ----------- | ------------- | ------------ | ----------------- |
-| `view`      | `TooltipView` | `'default'`  | Цветовой вариант  |
-| `showArrow` | `boolean`     | `false`      | Стрелка           |
-
-## Пропсы TooltipProvider
-
-| Проп                | По умолчанию | Описание                               |
-| ------------------- | ------------ | -------------------------------------- |
-| `delayDuration`     | `200`        | Глобальная задержка (мс)               |
-| `skipDelayDuration` | `100`        | Задержка при быстром переходе          |
-
----
-
-## view — цвет
-
-| view      | Фон              |
-| --------- | ---------------- |
-| `default` | slate-700, 90%   |
-| `info`    | primary-600 blue |
-| `success` | success-600      |
-| `warning` | warning-600      |
-| `danger`  | danger-600       |
-| `muted`   | default-500      |
-
----
-
-## Анимация
-
-Контент анимируется через Radix data-state + Tailwind:
-- `data-[state=delayed-open]` → `opacity-100 scale-100`
-- `data-[state=closed]` → `opacity-0 scale-90`
-- `origin-[--radix-tooltip-content-transform-origin]` — transform-origin от стороны триггера
-
----
-
-## Экспорты
-
-```ts
-import {
-  Tooltip,              // simple wrapper
-  TooltipProvider,      // app root wrapper
-  TooltipRoot,          // = Radix Root
-  TooltipTrigger,       // = Radix Trigger
-  TooltipContent,       // styled content + arrow
-  tooltipContent,       // tv() config
-  tooltipArrow,         // tv() arrow config
-} from 'vibe-ui-kit'
-
-import type { TooltipProps, TooltipView } from 'vibe-ui-kit'
+// Оборачиваем приложение
+<TooltipProvider delayDuration={100} skipDelayDuration={0}>
+  <App />
+</TooltipProvider>
 ```

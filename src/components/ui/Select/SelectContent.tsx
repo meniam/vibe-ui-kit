@@ -24,7 +24,12 @@ export interface SelectContentProps extends Omit<
   position?: 'popper' | 'item-aligned'
 }
 
-export function SelectContent({ className, children, position = 'popper', ...props }: SelectContentProps) {
+export function SelectContent({
+  className,
+  children,
+  position = 'popper',
+  ...props
+}: SelectContentProps) {
   return (
     <RadixSelect.Portal>
       <RadixSelect.Content

@@ -31,7 +31,8 @@ const meta: Meta<typeof CollapsibleRoot> = {
   },
   argTypes: {
     open: {
-      description: 'Управляемое состояние открытия. Используй с `onOpenChange` для контролируемого режима.',
+      description:
+        'Управляемое состояние открытия. Используй с `onOpenChange` для контролируемого режима.',
       control: 'boolean',
       table: {
         type: { summary: 'boolean' },
@@ -100,7 +101,8 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Управляемый Collapsible с состоянием через `open` / `onOpenChange`. Кнопка меняет текст в зависимости от текущего состояния.',
+        story:
+          'Управляемый Collapsible с состоянием через `open` / `onOpenChange`. Кнопка меняет текст в зависимости от текущего состояния.',
       },
     },
   },
@@ -114,7 +116,8 @@ export const Uncontrolled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Неуправляемый режим без явного состояния — Radix управляет открытием самостоятельно. Используй, когда внешний контроль не нужен.',
+        story:
+          'Неуправляемый режим без явного состояния — Radix управляет открытием самостоятельно. Используй, когда внешний контроль не нужен.',
       },
     },
   },
@@ -144,7 +147,8 @@ export const DefaultOpen: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`defaultOpen={true}` открывает блок при первом рендере в неуправляемом режиме. Полезно для разворачиваемых секций, которые должны быть видны сразу.',
+        story:
+          '`defaultOpen={true}` открывает блок при первом рендере в неуправляемом режиме. Полезно для разворачиваемых секций, которые должны быть видны сразу.',
       },
     },
   },
